@@ -1,0 +1,49 @@
+/*!
+Theme Name:   The Liminal Stairs
+Theme URI:    https://your-website.com
+Author:       Carl Termini
+Author URI:   https://your-website.com
+Description:  A writing portfolio theme built on Bootstrap 6.
+Version:      1.0.0
+Text Domain:  theliminalstairs
+*/
+
+@use "custom-variables" as *;
+@use "custom-mixins" as *;
+@use "bootstrap/bootstrap";
+@use "../fonts/custom-fonts";
+@use "../fonts/custom-icons";
+
+// Layout components
+@use "components/header";
+@use "components/footer";
+@use "components/navigation";
+
+// Block partials
+@use "blocks/index" as blocks;
+
+// WordPress core helpers
+.screen-reader-text {
+	@extend .visually-hidden;
+}
+
+.alignwide {
+	max-width: 100%;
+}
+
+.alignfull {
+	width: 100vw;
+	max-width: 100vw;
+	margin-left: calc(50% - 50vw);
+}
+
+.wp-caption {
+	max-width: 100%;
+	margin-bottom: 1.5rem;
+}
+
+.wp-caption-text {
+	font-size: 0.875rem;
+	color: var(--bs-secondary-color);
+	margin-top: 0.5rem;
+}

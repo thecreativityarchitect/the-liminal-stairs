@@ -1,0 +1,73 @@
+{
+    "name": "wp-cli/ai-command",
+    "type": "wp-cli-package",
+    "description": "Interacts with the WordPress AI Client",
+    "homepage": "https://github.com/wp-cli/ai-command",
+    "license": "MIT",
+    "authors": [],
+    "require": {
+        "wp-cli/wp-cli": "^3.0"
+    },
+    "require-dev": {
+        "wp-cli/entity-command": "^2 || ^3",
+        "wp-cli/extension-command": "^2 || ^3",
+        "wp-cli/wp-cli-tests": "^5"
+    },
+    "config": {
+        "process-timeout": 7200,
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "php-http/discovery": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "bundled": true,
+        "commands": [
+            "ai",
+            "ai check",
+            "ai generate",
+            "ai is-supported",
+            "ai status",
+            "connectors",
+            "connectors get",
+            "connectors list"
+        ]
+    },
+    "autoload": {
+        "psr-4": {
+            "WP_CLI\\AI\\": "src/"
+        },
+        "files": [
+            "ai-command.php"
+        ]
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "behat": "run-behat-tests",
+        "behat-rerun": "rerun-behat-tests",
+        "lint": "run-linter-tests",
+        "lint-gherkin": "run-gherkin-lint-tests",
+        "phpcs": "run-phpcs-tests",
+        "phpstan": "run-phpstan-tests",
+        "phpcbf": "run-phpcbf-cleanup",
+        "phpunit": "run-php-unit-tests",
+        "prepare-tests": "install-package-tests",
+        "test": [
+            "@lint",
+            "@lint-gherkin",
+            "@phpcs",
+            "@phpstan",
+            "@phpunit",
+            "@behat"
+        ]
+    },
+    "support": {
+        "issues": "https://github.com/wp-cli/ai-command/issues"
+    }
+}

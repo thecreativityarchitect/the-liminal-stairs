@@ -1,0 +1,11 @@
+@use "custom-variables" as *;
+@use "custom-mixins" as *;
+@use "blocks/index" as blocks;
+
+.editor-styles-wrapper {
+  .wp-block {
+    max-width: $container-max-width;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

@@ -1,0 +1,28 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@forward 'block-options';
+
+.video-section {
+  @extend %block-base;
+  padding: $section-spacing 0;
+
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: var(--video-width, 1200px);
+    margin: 0 auto;
+    border-radius: $border-radius;
+    overflow: hidden;
+
+    video {
+      width: 100%;
+      display: block;
+    }
+  }
+
+  .video-caption {
+    margin-top: $spacer;
+    font-size: $font-size-sm;
+    opacity: 0.8;
+  }
+}

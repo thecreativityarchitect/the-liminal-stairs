@@ -1,0 +1,44 @@
+<?php
+/**
+ * The Template for displaying Author pages.
+ *  
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+get_header(); ?>
+
+<?php if ( have_posts() ) :
+	/**
+	 * Queue the first post, that way we know
+	 * what author we're dealing with (if that is the case).
+	 *
+	 * We reset this later so we can run the loop
+	 * properly with a call to rewind_posts().
+	 */
+	the_post();
+?>
+	<header class="page-header">
+		<h1 class="page-title author">
+			<?php
+				printf( esc_html__( 'Author Archives: %s', 'theliminalstairs' ), get_the_author() );
+			?>
+		</h1>
+	</header>
+<?php template-parts/ 'author', 'bio' ;
+
+	/**
+	 * Since we called the_post() above, we need to
+	 * rewind the loop back to the beginning that way
+	 * we can run the loop properly, in full.
+	 */
+	rewind_posts();
+
+	template-parts/ 'archive', 'loop' ;
+else :
+	// 404.
+	template-parts/ 'content', 'none' ;
+endif;
+wp_reset_postdata(); // End of the loop. ?>
+
+<? get_footer(); ?>

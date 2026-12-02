@@ -1,0 +1,19 @@
+@use "../custom-variables" as *;
+@use "../custom-mixins" as *;
+
+.site-header {
+  padding: $spacer 0;
+  background-color: $white;
+  border-bottom: 1px solid $border-color;
+
+  .navbar {
+    padding: 0;
+  }
+
+  .navbar-brand {
+    img {
+      max-height: 40px;
+      width: auto;
+    }
+  }
+}

@@ -1,0 +1,43 @@
+@use "sass:map";
+// assets/scss/blocks/_cards.scss
+@use "bootstrap/scss/bootstrap" as *;
+// If $border-radius is customized in your own _variables.scss, load that instead:
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.cards {
+  padding: $section-spacing 0;
+
+  &__grid {
+    @include media-breakpoint-up(md) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: $spacer * 2;
+    }
+  }
+
+  &__item {
+    margin-bottom: $spacer * 2;
+
+    @include media-breakpoint-up(md) {
+      margin-bottom: 0;
+    }
+  }
+
+  &__image {
+    margin-bottom: $spacer;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__title {
+    margin-bottom: $spacer;
+  }
+
+  &__text {
+    margin-bottom: $spacer * 1.5;
+  }
+}

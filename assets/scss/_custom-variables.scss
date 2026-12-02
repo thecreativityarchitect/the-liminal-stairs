@@ -1,0 +1,32 @@
+@use "sass:map";
+@use "../../node_modules/bootstrap/scss/functions";
+
+// Bootstrap variable overrides
+$enable-negative-margins: true !default;
+
+$grid-breakpoints: (
+	xs: 0,
+	sm: 576px,
+	md: 768px,
+	lg: 992px,
+	xl: 1200px,
+	xxl: 1400px
+) !default;
+
+$primary: #0d6efd !default;
+$secondary: #6c757d !default;
+$success: #198754 !default;
+$info: #0dcaf0 !default;
+$warning: #ffc107 !default;
+$danger: #dc3545 !default;
+$light: #f8f9fa !default;
+$dark: #212529 !default;
+
+@use "../../node_modules/bootstrap/scss/config" as *;
+@forward "../../node_modules/bootstrap/scss/config";
+@forward "../../node_modules/bootstrap/scss/colors";
+
+// Theme-specific tokens
+$section-spacing: $spacer * 4;
+$container-padding: $spacer * 2;
+$container-max-width: map.get($container-max-widths, "xl");

@@ -1,0 +1,13 @@
+@use "../../node_modules/bootstrap/scss/functions" as *;
+@use "../../node_modules/bootstrap/scss/config" as *;
+@forward "../../node_modules/bootstrap/scss/mixins";
+@use "custom-variables" as *;
+
+@mixin section-padding {
+	padding: $section-spacing 0;
+}
+
+@mixin container-padding {
+	padding-left: $container-padding;
+	padding-right: $container-padding;
+}

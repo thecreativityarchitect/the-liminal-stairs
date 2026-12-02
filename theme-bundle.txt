@@ -1,0 +1,4711 @@
+=== DIRECTORY TREE ===
+.
+./404.php
+./archive.php
+./assets
+./assets/js
+./assets/js/dist
+./assets/js/dist/blocks.bundle.asset.php
+./assets/js/dist/blocks.bundle.js
+./assets/js/dist/blocks.bundle.js.map
+./assets/js/dist/editor.bundle.asset.php
+./assets/js/dist/editor.bundle.js
+./assets/js/dist/editor.bundle.js.map
+./assets/js/dist/editor.css
+./assets/js/dist/editor.css.map
+./assets/js/dist/editor-rtl.css
+./assets/js/dist/main.bundle.asset.php
+./assets/js/dist/main.bundle.js
+./assets/js/dist/main.bundle.js.map
+./assets/js/dist/main.css
+./assets/js/dist/main.css.map
+./assets/js/dist/main-rtl.css
+./assets/js/src
+./assets/js/src/blocks
+./assets/js/src/blocks.js
+./assets/js/src/components
+./assets/js/src/editor
+./assets/js/src/editor.js
+./assets/js/src/main.js
+./assets/navbar-drawer.js
+./assets/scss
+./assets/scss/blocks
+./assets/scss/blocks/_block-options.scss
+./assets/scss/blocks/_cards.scss
+./assets/scss/blocks/_cta.scss
+./assets/scss/blocks/_hero.scss
+./assets/scss/blocks/_index.scss
+./assets/scss/blocks/_text-block.scss
+./assets/scss/blocks/_video.scss
+./assets/scss/components
+./assets/scss/components/_cards-grid.scss
+./assets/scss/components/_cta.scss
+./assets/scss/components/_footer.scss
+./assets/scss/components/_header.scss
+./assets/scss/components/_hero.scss
+./assets/scss/components/_navigation.scss
+./assets/scss/editor.scss
+./assets/scss/main.scss
+./assets/scss/_mixins.scss
+./assets/scss/_variables.scss
+./author.php
+./comments.php
+./composer.json
+./composer.lock
+./config
+./config/webpack.config.js
+./css
+./css/custom.css
+./css/custom.css.map
+./css/layout
+./css/layout/content-sidebar.css
+./css/layout/content-sidebar.css.map
+./css/layout/content-sidebar-sidebar.css
+./css/layout/content-sidebar-sidebar.css.map
+./css/layout/index.css
+./css/layout/index.css.map
+./css/layout/sidebar-content.css
+./css/layout/sidebar-content.css.map
+./css/layout/sidebar-content-sidebar.css
+./css/layout/sidebar-content-sidebar.css.map
+./css/layout/sidebar-sidebar-content.css
+./css/layout/sidebar-sidebar-content.css.map
+./css/main.css
+./css/main.css.map
+./css/styles.css
+./css/styles.css.map
+./footer.php
+./functions.php
+./gulpfile.js
+./header.php
+./image.php
+./inc
+./inc/template-functions.php
+./inc/template-tags.php
+./inc/tweaks.php
+./inc/woocommerce.php
+./index.php
+./languages
+./languages/readme.txt
+./languages/theliminalstairs.pot
+./package.json
+./package-lock.json
+./page.php
+./postcss.config.js
+./README.md
+./SCRIPTS.md
+./scss
+./scss/custom.scss
+./scss/layout
+./scss/layout/content-sidebar.scss
+./scss/layout/content-sidebar-sidebar.scss
+./scss/layout/index.scss
+./scss/layout/sidebar-content.scss
+./scss/layout/sidebar-content-sidebar.scss
+./scss/layout/sidebar-sidebar-content.scss
+./scss/main.scss
+./scss/styles.scss
+./scss/_variables.scss
+./searchform.php
+./search.php
+./sidebar.php
+./single.php
+./style.css
+./stylelint.config.mjs
+./tag.php
+./template-parts
+./template-parts/archive-loop.php
+./template-parts/author-bio.php
+./template-parts/content-index.php
+./template-parts/content-none.php
+./template-parts/content-page.php
+./template-parts/content.php
+./template-parts/content-single.php
+./template-parts/flexible
+./template-parts/flexible/cards-grid.php
+./template-parts/flexible/cards.php
+./template-parts/flexible/cta.php
+./template-parts/flexible/hero.php
+./template-parts/flexible/text-block.php
+./template-parts/flexible/video.php
+./theme-bundle.txt
+./theme.json
+./woocommerce.css
+./wp-env.json
+
+=== SOURCE FILES ===
+
+--- FILE: ./404.php ---
+<?php
+/**
+ * The template for displaying 404 pages (Not Found).
+ *
+ * @package THE LIMINAL STAIRS
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+get_header();
+?>
+
+<main id="primary" class="site-main container py-5">
+<div id="content" class="row justify-content-center">
+<div class="col-12 lg:col-10">
+
+<section id="post-0" class="error404 not-found">
+<header class="entry-header page-header mb-4 pb-3
+border-bottom">
+<h1 class="entry-title page-title display-5 fw-bold">
+<?php esc_html_e( 'Oops! That page can&rsquo;t be
+found.', 'theliminalstairs' ); ?>
+</h1>
+</header><!-- .entry-header -->
+
+<div class="entry-content page-content">
+<p class="lead mb-4">
+<?php esc_html_e( 'It looks like nothing was found
+at this location. Maybe try one of the links below or a search?',
+'theliminalstairs' ); ?>
+</p>
+
+<div class="mb-5">
+<?php get_search_form(); ?>
+</div>
+
+<div class="row gy-4">
+<div class="col-12 md:col-6">
+<?php
+the_widget(
+  'WP_Widget_Recent_Posts',
+  array(),
+           array(
+             'before_widget' => '<div class="widget
+             widget_recent_entries card h-100"><div class="card-body">',
+             'after_widget'  => '</div></div>',
+             'before_title'  => '<h2
+             class="widgettitle widget-title h5 card-title mb-3">',
+             'after_title'   => '</h2>',
+           )
+);
+?>
+</div>
+
+<div class="col-12 md:col-6">
+<div class="widget widget_categories card
+h-100">
+<div class="card-body">
+<h2 class="widgettitle widget-title h5
+card-title mb-3">
+<?php esc_html_e( 'Most Used
+Categories', 'theliminalstairs' ); ?>
+</h2>
+<ul class="list-unstyled mb-0">
+<?php
+wp_list_categories(
+  array(
+    'orderby'    => 'count',
+    'order'      => 'DESC',
+    'show_count' => 1,
+    'title_li'   => '',
+    'number'     => 10,
+  )
+);
+?>
+</ul>
+</div>
+</div><!-- .widget -->
+</div>
+
+<div class="col-12 md:col-6">
+<?php
+/* translators: %1$s: smilie */
+$archive_content = '<p class="card-text
+text-body-secondary">' . sprintf( esc_html__( 'Try looking in the monthly
+archives. %1$s', 'theliminalstairs' ), convert_smilies( ':)' ) ) . '</p>';
+the_widget(
+  'WP_Widget_Archives',
+  'dropdown=1',
+  array(
+    'before_widget' => '<div class="widget
+    widget_archive card h-100"><div class="card-body">',
+    'after_widget'  => '</div></div>',
+    'before_title'  => '<h2
+    class="widgettitle widget-title h5 card-title mb-3">',
+    'after_title'   => '</h2>' .
+    $archive_content,
+  )
+);
+?>
+</div>
+
+<div class="col-12 md:col-6">
+<?php
+the_widget(
+  'WP_Widget_Tag_Cloud',
+  array(),
+           array(
+             'before_widget' => '<div class="widget
+             widget_tag_cloud card h-100"><div class="card-body">',
+             'after_widget'  => '</div></div>',
+             'before_title'  => '<h2
+             class="widgettitle widget-title h5 card-title mb-3">',
+             'after_title'   => '</h2>',
+									)
+								);
+								?>
+							</div>
+						</div><!-- .row -->
+
+					</div><!-- .entry-content -->
+				</section><!-- #post-0 .error404 .not-found -->
+
+			</div><!-- .col -->
+		</div><!-- #content -->
+	</main><!-- #primary -->
+
+<?php
+get_footer();
+
+--- FILE: ./archive.php ---
+<?php
+/**
+ * The template for displaying Archive pages (Categories, Tags, Authors, Dates).
+ *
+ * @link https://wordpress.org
+ *
+ * @package The_Liminal_Stairs
+ */
+
+get_header();
+?>
+
+<div class="container py-5">
+	<div class="row gy-5">
+
+		<main id="primary" class="site-main site-content col-12 lg:col-8">
+			<div id="content">
+
+				<?php if ( have_posts() ) : ?>
+
+					<header class="page-header mb-4 pb-3 border-bottom">
+						<?php
+						the_archive_title( '<h1 class="page-title display-5 fw-bold">', '</h1>' );
+						the_archive_description( '<div class="archive-description taxonomy-description lead text-body-secondary mt-2">', '</div>' );
+						?>
+					</header><!-- .page-header -->
+
+					<?php
+					if ( is_author() ) {
+						get_template_part( 'template-parts/author-bio' );
+					}
+					?>
+
+					<div class="mb-4">
+						<?php the_posts_navigation(); ?>
+					</div>
+
+					<div class="archive-posts d-flex flex-column gap-4">
+						<?php
+						while ( have_posts() ) :
+							the_post();
+							get_template_part( 'template-parts/content', get_post_type() );
+						endwhile;
+						?>
+					</div><!-- .archive-posts -->
+
+					<div class="mt-5 pt-3 border-top">
+						<?php the_posts_navigation(); ?>
+					</div>
+
+				<?php
+				else :
+
+					get_template_part( 'template-parts/content', 'none' );
+
+				endif;
+				?>
+
+			</div><!-- #content -->
+		</main><!-- #primary -->
+
+		<?php get_sidebar(); ?>
+
+	</div><!-- .row -->
+</div><!-- .container -->
+
+<?php
+get_footer();
+
+--- FILE: ./assets/js/dist/blocks.bundle.asset.php ---
+<?php return array(
+	'dependencies' => array(
+		'react-jsx-runtime',
+		'wp-block-editor',
+		'wp-blocks',
+		'wp-components',
+		'wp-i18n'
+	),
+	'version' => '85bc202987e8e337d256'
+);
+
+--- FILE: ./assets/js/dist/blocks.bundle.js ---
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./assets/js/src/editor/blocks.js"
+/*!****************************************!*\
+  !*** ./assets/js/src/editor/blocks.js ***!
+  \****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   MediaUploadButton: () => (/* binding */ MediaUploadButton),
+/* harmony export */   blockCategory: () => (/* binding */ blockCategory),
+/* harmony export */   createBlockAttributes: () => (/* binding */ createBlockAttributes)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+
+
+
+
+// Helper function to create block attributes
+
+const createBlockAttributes = attributes => ({
+  align: {
+    type: 'string',
+    default: 'full'
+  },
+  anchor: {
+    type: 'string'
+  },
+  ...attributes
+});
+
+// Helper function for media upload button
+const MediaUploadButton = ({
+  onSelect,
+  value,
+  label
+}) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.MediaUpload, {
+  onSelect: onSelect,
+  allowedTypes: ['image'],
+  value: value,
+  render: ({
+    open
+  }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    onClick: open,
+    variant: "secondary",
+    className: "editor-media-placeholder__button",
+    children: label || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Choose Image', 'theliminalstairs')
+  })
+});
+
+// Block category registration
+const blockCategory = {
+  slug: 'theliminalstairs-blocks',
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('theliminalstairs Blocks', 'theliminalstairs')
+};
+
+/***/ },
+
+/***/ "react/jsx-runtime"
+/*!**********************************!*\
+  !*** external "ReactJSXRuntime" ***!
+  \**********************************/
+(module) {
+
+module.exports = window["ReactJSXRuntime"];
+
+/***/ },
+
+/***/ "@wordpress/block-editor"
+/*!*************************************!*\
+  !*** external ["wp","blockEditor"] ***!
+  \*************************************/
+(module) {
+
+module.exports = window["wp"]["blockEditor"];
+
+/***/ },
+
+/***/ "@wordpress/blocks"
+/*!********************************!*\
+  !*** external ["wp","blocks"] ***!
+  \********************************/
+(module) {
+
+module.exports = window["wp"]["blocks"];
+
+/***/ },
+
+/***/ "@wordpress/components"
+/*!************************************!*\
+  !*** external ["wp","components"] ***!
+  \************************************/
+(module) {
+
+module.exports = window["wp"]["components"];
+
+/***/ },
+
+/***/ "@wordpress/i18n"
+/*!******************************!*\
+  !*** external ["wp","i18n"] ***!
+  \******************************/
+(module) {
+
+module.exports = window["wp"]["i18n"];
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	const __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			const e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop));
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
+/******/ 	};
+/******/ 	
+/************************************************************************/
+let __webpack_exports__ = {};
+// This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
+(() => {
+/*!*********************************!*\
+  !*** ./assets/js/src/blocks.js ***!
+  \*********************************/
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/blocks */ "@wordpress/blocks");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _editor_blocks__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./editor/blocks */ "./assets/js/src/editor/blocks.js");
+/**
+ * WordPress Blocks Registration
+ */
+
+
+
+
+// Block registration configurations
+const blocks = [{
+  name: 'theliminalstairs/hero',
+  settings: {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Hero Section', 'theliminalstairs'),
+    icon: 'align-wide',
+    category: 'theliminalstairs-blocks',
+    attributes: {
+      title: {
+        type: 'string'
+      },
+      description: {
+        type: 'string'
+      },
+      background: {
+        type: 'object'
+      },
+      buttons: {
+        type: 'array'
+      },
+      options: {
+        type: 'object',
+        default: {
+          id: '',
+          classes: '',
+          align: '',
+          bg: {
+            color: ''
+          },
+          has_animation: false
+        }
+      }
+    }
+  }
+}, {
+  name: 'theliminalstairs/cta',
+  settings: {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Call to Action', 'theliminalstairs'),
+    icon: 'megaphone',
+    category: 'theliminalstairs-blocks',
+    attributes: {
+      title: {
+        type: 'string'
+      },
+      text: {
+        type: 'string'
+      },
+      buttons: {
+        type: 'array'
+      },
+      layout: {
+        type: 'string'
+      },
+      options: {
+        type: 'object',
+        default: {
+          id: '',
+          classes: '',
+          align: '',
+          bg: {
+            color: ''
+          },
+          has_animation: false
+        }
+      }
+    }
+  }
+}, {
+  name: 'theliminalstairs/cards',
+  settings: {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Cards Grid', 'theliminalstairs'),
+    icon: 'grid-view',
+    category: 'theliminalstairs-blocks',
+    attributes: {
+      cards: {
+        type: 'array'
+      },
+      columns: {
+        type: 'number',
+        default: 3
+      },
+      style: {
+        type: 'string'
+      },
+      options: {
+        type: 'object',
+        default: {
+          id: '',
+          classes: '',
+          align: '',
+          bg: {
+            color: ''
+          },
+          has_animation: false
+        }
+      }
+    }
+  }
+}, {
+  name: 'theliminalstairs/text-block',
+  settings: {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Block', 'theliminalstairs'),
+    icon: 'text',
+    category: 'theliminalstairs-blocks',
+    attributes: {
+      text: {
+        type: 'string'
+      },
+      width: {
+        type: 'string'
+      },
+      options: {
+        type: 'object',
+        default: {
+          id: '',
+          classes: '',
+          align: '',
+          bg: {
+            color: ''
+          },
+          has_animation: false
+        }
+      }
+    }
+  }
+}, {
+  name: 'theliminalstairs/video',
+  settings: {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Video', 'theliminalstairs'),
+    icon: 'video-alt3',
+    category: 'theliminalstairs-blocks',
+    attributes: {
+      video: {
+        type: 'object'
+      },
+      poster_image: {
+        type: 'object'
+      },
+      caption: {
+        type: 'string'
+      },
+      options: {
+        type: 'object',
+        default: {
+          id: '',
+          classes: '',
+          align: '',
+          bg: {
+            color: ''
+          },
+          has_animation: false
+        }
+      }
+    }
+  }
+}];
+
+// Register all blocks
+blocks.forEach(({
+  name,
+  settings
+}) => {
+  (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__.registerBlockType)(name, {
+    ...settings,
+    edit: ({
+      attributes,
+      setAttributes
+    }) => {
+      // Block editor UI will be implemented here
+      return null;
+    },
+    save: ({
+      attributes
+    }) => {
+      // Block save method will be implemented here
+      return null;
+    }
+  });
+});
+})();
+
+/******/ })()
+;
+//# sourceMappingURL=blocks.bundle.js.map
+--- FILE: ./assets/js/dist/editor.bundle.asset.php ---
+<?php return array(
+	'dependencies' => array(
+		
+	),
+	'version' => 'd24f75d09440a6a1a46f'
+);
+
+--- FILE: ./assets/js/dist/editor.bundle.js ---
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./assets/js/src/editor.js"
+/*!*********************************!*\
+  !*** ./assets/js/src/editor.js ***!
+  \*********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _editor_formats__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./editor/formats */ "./assets/js/src/editor/formats.js");
+/* harmony import */ var _scss_editor_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @scss/editor.scss */ "./assets/scss/editor.scss");
+/**
+ * Editor scripts
+ */
+
+
+// Editor styles
+
+
+/***/ },
+
+/***/ "./assets/js/src/editor/formats.js"
+/*!*****************************************!*\
+  !*** ./assets/js/src/editor/formats.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+// Default editor formats, can be expanded later
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({});
+
+/***/ },
+
+/***/ "./assets/scss/editor.scss"
+/*!*********************************!*\
+  !*** ./assets/scss/editor.scss ***!
+  \*********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	const __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			const e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop));
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
+/******/ 	};
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	__webpack_require__("./assets/js/src/editor.js");
+/******/ 	// This entry module is referenced by other modules so it can't be inlined
+/******/ 	let __webpack_exports__ = __webpack_require__("./assets/scss/editor.scss");
+/******/ 	
+/******/ })()
+;
+//# sourceMappingURL=editor.bundle.js.map
+--- FILE: ./assets/js/dist/main.bundle.asset.php ---
+<?php return array(
+	'dependencies' => array(
+		
+	),
+	'version' => 'e3b9189f62f81c1e24f4'
+);
+
+--- FILE: ./assets/js/dist/main.bundle.js ---
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./assets/js/src/blocks/utils.js"
+/*!***************************************!*\
+  !*** ./assets/js/src/blocks/utils.js ***!
+  \***************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   initBlockAlignment: () => (/* binding */ initBlockAlignment),
+/* harmony export */   initBlockBackgrounds: () => (/* binding */ initBlockBackgrounds),
+/* harmony export */   initBlocks: () => (/* binding */ initBlocks)
+/* harmony export */ });
+/**
+ * Block Utility Functions
+ */
+
+// Handle block background images with responsive loading
+const initBlockBackgrounds = () => {
+  const blocks = document.querySelectorAll('[data-background]');
+  blocks.forEach(block => {
+    const bgUrl = block.dataset.background;
+    if (bgUrl) {
+      const img = new Image();
+      img.src = bgUrl;
+      img.onload = () => {
+        block.style.backgroundImage = `url(${bgUrl})`;
+        block.classList.add('has-background');
+      };
+    }
+  });
+};
+
+// Handle block alignment
+const initBlockAlignment = () => {
+  const blocks = document.querySelectorAll('[data-align]');
+  blocks.forEach(block => {
+    const alignment = block.dataset.align;
+    if (alignment) {
+      block.style.setProperty('--align', alignment);
+    }
+  });
+};
+
+// Initialize all block functionality
+const initBlocks = () => {
+  initBlockBackgrounds();
+  initBlockAlignment();
+};
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	const __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			const e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop));
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
+/******/ 	};
+/******/ 	
+/************************************************************************/
+let __webpack_exports__ = {};
+// This entry needs to be wrapped in an IIFE because it needs to be isolated against other entry modules.
+(() => {
+let __webpack_exports__ = {};
+/*!*******************************!*\
+  !*** ./assets/js/src/main.js ***!
+  \*******************************/
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _blocks_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./blocks/utils */ "./assets/js/src/blocks/utils.js");
+// Import Bootstrap and block utilities
+
+
+
+// Initialize animations for blocks with .has-animation class
+const initBlockAnimations = () => {
+  const animatedBlocks = document.querySelectorAll('.has-animation');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+  animatedBlocks.forEach(block => observer.observe(block));
+};
+
+// Initialize all functionality when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+  (0,_blocks_utils__WEBPACK_IMPORTED_MODULE_0__.initBlocks)();
+  initBlockAnimations();
+});
+})();
+
+// This entry needs to be wrapped in an IIFE because it needs to be isolated against other entry modules.
+(() => {
+/*!*******************************!*\
+  !*** ./assets/scss/main.scss ***!
+  \*******************************/
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+})();
+
+/******/ })()
+;
+//# sourceMappingURL=main.bundle.js.map
+--- FILE: ./assets/js/src/blocks.js ---
+/**
+ * WordPress Blocks Registration
+ */
+import { registerBlockType } from '@wordpress/blocks';
+import { __ } from '@wordpress/i18n';
+import { createBlockAttributes } from './editor/blocks';
+
+// Block registration configurations
+const blocks = [
+  {
+    name: 'theliminalstairs/hero',
+    settings: {
+      title: __('Hero Section', 'theliminalstairs'),
+      icon: 'align-wide',
+      category: 'theliminalstairs-blocks',
+      attributes: {
+        title: { type: 'string' },
+        description: { type: 'string' },
+        background: { type: 'object' },
+        buttons: { type: 'array' },
+        options: {
+          type: 'object',
+          default: {
+            id: '',
+            classes: '',
+            align: '',
+            bg: { color: '' },
+            has_animation: false
+          }
+        }
+      }
+    }
+  },
+  {
+    name: 'theliminalstairs/cta',
+    settings: {
+      title: __('Call to Action', 'theliminalstairs'),
+      icon: 'megaphone',
+      category: 'theliminalstairs-blocks',
+      attributes: {
+        title: { type: 'string' },
+        text: { type: 'string' },
+        buttons: { type: 'array' },
+        layout: { type: 'string' },
+        options: {
+          type: 'object',
+          default: {
+            id: '',
+            classes: '',
+            align: '',
+            bg: { color: '' },
+            has_animation: false
+          }
+        }
+      }
+    }
+  },
+  {
+    name: 'theliminalstairs/cards',
+    settings: {
+      title: __('Cards Grid', 'theliminalstairs'),
+      icon: 'grid-view',
+      category: 'theliminalstairs-blocks',
+      attributes: {
+        cards: { type: 'array' },
+        columns: { type: 'number', default: 3 },
+        style: { type: 'string' },
+        options: {
+          type: 'object',
+          default: {
+            id: '',
+            classes: '',
+            align: '',
+            bg: { color: '' },
+            has_animation: false
+          }
+        }
+      }
+    }
+  },
+  {
+    name: 'theliminalstairs/text-block',
+    settings: {
+      title: __('Text Block', 'theliminalstairs'),
+      icon: 'text',
+      category: 'theliminalstairs-blocks',
+      attributes: {
+        text: { type: 'string' },
+        width: { type: 'string' },
+        options: {
+          type: 'object',
+          default: {
+            id: '',
+            classes: '',
+            align: '',
+            bg: { color: '' },
+            has_animation: false
+          }
+        }
+      }
+    }
+  },
+  {
+    name: 'theliminalstairs/video',
+    settings: {
+      title: __('Video', 'theliminalstairs'),
+      icon: 'video-alt3',
+      category: 'theliminalstairs-blocks',
+      attributes: {
+        video: { type: 'object' },
+        poster_image: { type: 'object' },
+        caption: { type: 'string' },
+        options: {
+          type: 'object',
+          default: {
+            id: '',
+            classes: '',
+            align: '',
+            bg: { color: '' },
+            has_animation: false
+          }
+        }
+      }
+    }
+  }
+];
+
+// Register all blocks
+blocks.forEach(({ name, settings }) => {
+  registerBlockType(name, {
+    ...settings,
+    edit: ({ attributes, setAttributes }) => {
+      // Block editor UI will be implemented here
+      return null;
+    },
+    save: ({ attributes }) => {
+      // Block save method will be implemented here
+      return null;
+    }
+  });
+});
+--- FILE: ./assets/js/src/editor.js ---
+/**
+ * Editor scripts
+ */
+import "./editor/formats";
+
+// Editor styles
+import "@scss/editor.scss";
+
+--- FILE: ./assets/js/src/main.js ---
+// Import Bootstrap and block utilities
+
+import { initBlocks } from './blocks/utils';
+
+// Initialize animations for blocks with .has-animation class
+const initBlockAnimations = () => {
+  const animatedBlocks = document.querySelectorAll('.has-animation');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  animatedBlocks.forEach(block => observer.observe(block));
+};
+
+// Initialize all functionality when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+  initBlocks();
+  initBlockAnimations();
+});
+
+--- FILE: ./assets/navbar-drawer.js ---
+document.addEventListener( 'DOMContentLoaded', () => {
+	const dialog = document.getElementById( 'primaryNavDialog' );
+	if ( ! dialog ) {
+		return;
+	}
+
+	const dropdownToggles = dialog.querySelectorAll( '.dropdown-toggle' );
+
+	dropdownToggles.forEach( ( toggle ) => {
+		// Prevent Bootstrap's floating Popper dropdown inside the mobile dialog
+		toggle.removeAttribute( 'data-bs-toggle' );
+
+		toggle.addEventListener( 'click', ( e ) => {
+			e.preventDefault();
+			e.stopPropagation();
+
+			const subMenu = toggle.nextElementSibling;
+			if (
+				! subMenu ||
+				! subMenu.classList.contains( 'dropdown-menu' )
+			) {
+				return;
+			}
+
+			const isExpanded =
+				toggle.getAttribute( 'aria-expanded' ) === 'true';
+
+			// Close other open submenus in the drawer
+			dialog
+				.querySelectorAll( '.dropdown-menu.show' )
+				.forEach( ( openMenu ) => {
+					if ( openMenu !== subMenu ) {
+						openMenu.classList.remove(
+							'show',
+							'position-static',
+							'border-0',
+							'ps-3'
+						);
+						const prevToggle = openMenu.previousElementSibling;
+						if ( prevToggle ) {
+							prevToggle.setAttribute( 'aria-expanded', 'false' );
+						}
+					}
+				} );
+
+			// Toggle current submenu inline
+			toggle.setAttribute( 'aria-expanded', String( ! isExpanded ) );
+			subMenu.classList.toggle( 'show', ! isExpanded );
+			subMenu.classList.toggle( 'position-static', ! isExpanded );
+			subMenu.classList.toggle( 'border-0', ! isExpanded );
+			subMenu.classList.toggle( 'ps-3', ! isExpanded );
+		} );
+	} );
+
+	// Reset all open submenus when the dialog closes
+	dialog.addEventListener( 'close', () => {
+		dialog
+			.querySelectorAll( '.dropdown-menu.show' )
+			.forEach( ( openMenu ) => {
+				openMenu.classList.remove(
+					'show',
+					'position-static',
+					'border-0',
+					'ps-3'
+				);
+			} );
+		dropdownToggles.forEach( ( toggle ) => {
+			toggle.setAttribute( 'aria-expanded', 'false' );
+		} );
+	} );
+} );
+
+--- FILE: ./assets/scss/blocks/_block-options.scss ---
+// Shared block options styles
+@use "bootstrap/scss/bootstrap" as *;
+@use "../variables" as *;
+
+%block-base {
+  // Alignment classes
+  &.align-left { text-align: left; }
+  &.align-center { text-align: center; }
+  &.align-right { text-align: right; }
+
+  // Animation class
+  &.has-animation {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  // Color utility classes
+  @each $name, $color in $theme-colors {
+    &.has-#{$name}-color {
+      color: $color;
+    }
+
+    &.has-#{$name}-background {
+      background-color: $color;
+    }
+  }
+}
+--- FILE: ./assets/scss/blocks/_cards.scss ---
+@use "sass:map";
+// assets/scss/blocks/_cards.scss
+@use "bootstrap/scss/bootstrap" as *;
+// If $border-radius is customized in your own _variables.scss, load that instead:
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.cards {
+  padding: $section-spacing 0;
+
+  &__grid {
+    @include media-breakpoint-up(md) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: $spacer * 2;
+    }
+  }
+
+  &__item {
+    margin-bottom: $spacer * 2;
+
+    @include media-breakpoint-up(md) {
+      margin-bottom: 0;
+    }
+  }
+
+  &__image {
+    margin-bottom: $spacer;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__title {
+    margin-bottom: $spacer;
+  }
+
+  &__text {
+    margin-bottom: $spacer * 1.5;
+  }
+}
+--- FILE: ./assets/scss/blocks/_cta.scss ---
+@use "bootstrap/scss/bootstrap" as *;
+@use "../variables" as *;
+
+.cta {
+  padding: $section-spacing 0;
+  background-color: $primary;
+  color: $white;
+
+  &__content {
+    text-align: center;
+
+    @include media-breakpoint-up(md) {
+      max-width: 60%;
+      margin: 0 auto;
+    }
+  }
+
+  &__title {
+    margin-bottom: $spacer * 2;
+  }
+
+  &__description {
+    margin-bottom: $spacer * 2;
+    opacity: 0.9;
+  }
+
+  .btn-outline-light {
+    &:hover {
+      color: $primary;
+    }
+  }
+}
+--- FILE: ./assets/scss/blocks/_hero.scss ---
+@use "bootstrap/scss/bootstrap" as *;
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.hero {
+  position: relative;
+  padding: $section-spacing 0;
+  background-color: $light;
+
+  &__content {
+    @include media-breakpoint-up(md) {
+      max-width: 60%;
+    }
+  }
+
+  &__title {
+    margin-bottom: $spacer * 2;
+  }
+
+  &__description {
+    margin-bottom: $spacer * 1.5;
+  }
+}
+--- FILE: ./assets/scss/blocks/_index.scss ---
+// Import block styles in order
+@use "bootstrap/scss/bootstrap" as *;
+@use "../variables" as *;
+
+@import 'block-options';
+@import 'hero';
+@import 'cta';
+@import 'cards';
+@import 'text-block';
+@import 'video';
+--- FILE: ./assets/scss/blocks/_text-block.scss ---
+@use '../variables' as *;
+@use '../mixins' as *;
+@forward 'block-options';
+
+.wptsp-text {
+  @extend %block-base;
+  padding: $section-spacing 0;
+
+  &__content {
+    width: 100%;
+    max-width: var(--text-width, 800px);
+    margin-left: auto;
+    margin-right: auto;
+
+    > *:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+--- FILE: ./assets/scss/blocks/_video.scss ---
+@use '../variables' as *;
+@use '../mixins' as *;
+@forward 'block-options';
+
+.video-section {
+  @extend %block-base;
+  padding: $section-spacing 0;
+
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: var(--video-width, 1200px);
+    margin: 0 auto;
+    border-radius: $border-radius;
+    overflow: hidden;
+
+    video {
+      width: 100%;
+      display: block;
+    }
+  }
+
+  .video-caption {
+    margin-top: $spacer;
+    font-size: $font-size-sm;
+    opacity: 0.8;
+  }
+}
+
+--- FILE: ./assets/scss/components/_cards-grid.scss ---
+.liminal-cards-grid {
+    padding: 4rem 0;
+
+    &__title {
+        text-align: center;
+        margin-bottom: 3rem;
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+
+    &__card {
+        border: none;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+        }
+    }
+
+    &__image {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    &__body {
+        padding: 1.5rem;
+    }
+
+    &__card-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    &__card-text {
+        color: var(--color-dark);
+        margin-bottom: 1.5rem;
+    }
+
+    &__button {
+        padding: 0.5rem 1.5rem;
+    }
+} 
+--- FILE: ./assets/scss/components/_cta.scss ---
+.liminal-cta {
+    padding: 4rem 0;
+    color: var(--color-light);
+
+    &--primary {
+        background-color: var(--color-primary);
+    }
+
+    &--secondary {
+        background-color: var(--color-secondary);
+    }
+
+    &--dark {
+        background-color: var(--color-dark);
+    }
+
+    &__content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+    }
+
+    &__description {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    &__button {
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+} 
+--- FILE: ./assets/scss/components/_footer.scss ---
+@use "../variables" as *;
+
+.site-footer {
+  padding: $spacer * 2 0;
+  background-color: $dark;
+  color: $light;
+
+  a {
+    color: rgba($light, 0.8);
+    text-decoration: none;
+
+    &:hover {
+      color: $light;
+    }
+  }
+}
+--- FILE: ./assets/scss/components/_header.scss ---
+@use "../variables" as *;
+
+@use "../../../node_modules/bootstrap/scss/config" as *;
+@use "../../../node_modules/bootstrap/scss/colors" as *;
+
+.site-header {
+  padding: $spacer 0;
+  background-color: $white;
+  border-bottom: 1px solid $border-color;
+
+  .navbar {
+    padding: 0;
+  }
+
+  .navbar-brand {
+    img {
+      max-height: 40px;
+      width: auto;
+    }
+  }
+}
+--- FILE: ./assets/scss/components/_hero.scss ---
+@use "../variables" as *;
+@use "../../../node_modules/bootstrap/scss/config" as *;
+
+
+.liminal-hero {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    padding: 4rem 0;
+    color: var(--color-light);
+    text-align: center;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    &__content {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__title {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+    &__subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    &__button {
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+    }
+} 
+--- FILE: ./assets/scss/components/_navigation.scss ---
+.navbar-nav {
+  .dropdown-menu {
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .dropdown-item {
+    padding: 0.5rem 1.5rem;
+
+    &:hover,
+    &:focus {
+      background-color: rgba($primary, 0.1);
+      color: $primary;
+    }
+  }
+
+  .current-menu-item > .nav-link {
+    color: $primary;
+    font-weight: 500;
+  }
+}
+
+--- FILE: ./assets/scss/editor.scss ---
+// Import our variables and mixins first
+@use "variables" as *;
+@use "mixins" as *;
+
+// Import Bootstrap required parts
+@forward "../../node_modules/bootstrap/scss/functions";
+
+@use "../../node_modules/bootstrap/scss/config" as *;
+@use "../../node_modules/bootstrap/scss/colors" as *;
+
+// Import blocks for editor styles
+@forward "blocks/hero";
+@forward "blocks/cards";
+@forward "blocks/cta";
+
+// Add editor-specific styles here
+.editor-styles-wrapper {
+
+// Ensure proper spacing in the editor
+  .wp-block {
+    max-width: $container-max-width;
+    margin: 0 auto;
+  }
+}
+
+
+--- FILE: ./assets/scss/main.scss ---
+// Import our variables and mixins first
+@use "variables" as *;
+@use "mixins" as *;
+
+// Import Bootstrap
+@use "../../node_modules/bootstrap/scss/config";
+@use "../../node_modules/bootstrap/scss/colors";
+
+// Import components
+@forward "components/header";
+@forward "components/footer";
+
+// Import blocks
+@forward "blocks/hero";
+@forward "blocks/cards";
+@forward "blocks/cta";
+--- FILE: ./assets/scss/_mixins.scss ---
+// Import Bootstrap functions and mixins
+@use "../../node_modules/bootstrap/scss/functions";
+@use "../../node_modules/bootstrap/scss/config";
+@use "../../node_modules/bootstrap/scss/mixins";
+
+// Theme mixins can go here
+@mixin section-padding {
+  padding: $section-spacing 0;
+}
+
+@mixin container-padding {
+  padding-left: $container-padding;
+  padding-right: $container-padding;
+}
+--- FILE: ./assets/scss/_variables.scss ---
+// assets/scss/_variables.scss
+@use "sass:map";
+
+// Import Bootstrap functions first
+@use "../../node_modules/bootstrap/scss/functions";
+
+// Bootstrap variable overrides
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px) !default;
+
+// Theme colors (Bootstrap overrides)
+$primary: #0d6efd !default;
+$secondary: #6c757d !default;
+$success: #198754 !default;
+$info: #0dcaf0 !default;
+$warning: #ffc107 !default;
+$danger: #dc3545 !default;
+$light: #f8f9fa !default;
+$dark: #212529 !default;
+
+// Import Bootstrap variables after overrides
+@use "../../node_modules/bootstrap/scss/config" as *;
+@forward "../../node_modules/bootstrap/scss/config";
+
+// Theme specific variables
+$section-spacing: $spacer * 4;
+$container-padding: $spacer * 2;
+$container-max-width: map.get($container-max-widths, "xl");
+--- FILE: ./author.php ---
+<?php
+/**
+ * The Template for displaying Author pages.
+ *  
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+get_header();
+
+if ( have_posts() ) :
+	/**
+	 * Queue the first post, that way we know
+	 * what author we're dealing with (if that is the case).
+	 *
+	 * We reset this later so we can run the loop
+	 * properly with a call to rewind_posts().
+	 */
+	the_post();
+?>
+	<header class="page-header">
+		<h1 class="page-title author">
+			<?php
+				printf( esc_html__( 'Author Archives: %s', 'theliminalstairs' ), get_the_author() );
+			?>
+		</h1>
+	</header>
+<?php
+	get_template_part( 'author', 'bio' );
+
+	/**
+	 * Since we called the_post() above, we need to
+	 * rewind the loop back to the beginning that way
+	 * we can run the loop properly, in full.
+	 */
+	rewind_posts();
+
+	get_template_part( 'archive', 'loop' );
+else :
+	// 404.
+	get_template_part( 'content', 'none' );
+endif;
+wp_reset_postdata(); // End of the loop. ?>
+
+<? get_footer(); ?>
+
+--- FILE: ./comments.php ---
+<?php
+/**
+ * The template for displaying Comments.
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+/*
+ * If the current post is protected by a password and
+ * the visitor has not yet entered the password we will
+ * return early without loading the comments.
+ */
+if ( post_password_required() ) {
+    return;
+}
+?>
+
+<div id="comments" class="comments-area mt-5 pt-4 border-top">
+
+<?php if ( have_comments() ) : ?>
+<h2 class="comments-title h4 fw-bold mb-4">
+<?php
+$theliminalstairs_comment_count = get_comments_number();
+if ( '1' === $theliminalstairs_comment_count ) {
+    printf(
+        /* translators: 1: title. */
+        esc_html__( 'One thought on &ldquo;%1$s&rdquo;',
+                    'theliminalstairs' ),
+           '<span>' . wp_kses_post( get_the_title() ) . '</span>'
+    );
+} else {
+    printf(
+        /* translators: 1: comment count number, 2: title. */
+        esc_html( _nx( '%1$s thought on &ldquo;%2$s&rdquo;', '%1$s
+        thoughts on &ldquo;%2$s&rdquo;', $theliminalstairs_comment_count,
+        'comments title', 'theliminalstairs' ) ),
+        number_format_i18n( $theliminalstairs_comment_count ), //
+           phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+           '<span>' . wp_kses_post( get_the_title() ) . '</span>'
+    );
+}
+?>
+</h2><!-- .comments-title -->
+
+<?php the_comments_navigation(); ?>
+
+<ol class="comment-list commentlist list-unstyled d-flex flex-column
+gap-3 my-4">
+<?php
+wp_list_comments(
+    array(
+        'style'       => 'ol',
+        'short_ping'  => true,
+        'avatar_size' => 48,
+    )
+);
+?>
+</ol><!-- .comment-list -->
+
+<?php
+the_comments_navigation();
+
+// If comments are closed and there are comments, let's leave a little
+note, shall we?
+if ( ! comments_open() && '0' !== (string)
+    $theliminalstairs_comment_count && post_type_supports(
+get_post_type(),
+                                                          'comments' ) ) :
+                                                          ?>
+                                                           <p class="no-comments
+                                                           nocomments alert
+                                                           alert-secondary mt-3"
+                                                           role="alert">
+                                                           <?php esc_html_e(
+                                                           'Comments are
+                                                           closed.',
+                                                           'theliminalstairs' );
+                                                           ?>
+                                                           </p>
+                                                           <?php
+                                                           endif;
+
+                                                           endif; //
+                                                           have_comments().
+
+                                                           comment_form(
+                                                               array(
+			'class_form'         => 'comment-form card card-body
+bg-body-tertiary border-0 mt-4',
+			'title_reply_before' => '<h3 id="reply-title"
+class="comment-reply-title h5 fw-bold mb-3">',
+			'title_reply_after'  => '</h3>',
+			'comment_field'      => sprintf(
+				'<div class="mb-3"><label for="comment"
+class="form-label">%s</label><textarea id="comment" name="comment"
+class="form-control" rows="5" maxlength="65525" required></textarea></div>',
+				esc_html_x( 'Comment', 'noun', 'theliminalstairs' )
+			),
+			'submit_button'      => '<button name="%1$s" type="submit" id="%2$s"
+class="%3$s">%4$s</button>',
+			'class_submit'       => 'btn btn-primary',
+			'submit_field'       => '<div class="form-submit mt-3">%1$s
+%2$s</div>',
+		)
+	);
+	?>
+
+</div><!-- #comments .comments-area -->
+
+--- FILE: ./composer.json ---
+{
+	"name": "theliminalstairs/the-liminal-stairs",
+	"description": "blog portoflio",
+	"type": "wordpress-theme",
+	"require": {
+		"php": ">=8.1",
+		"wp-cli/wp-cli-bundle": "*",
+		"composer/installers": "^2.0"
+	},
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.0",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpcompatibility/phpcompatibility-wp": "*",
+		"squizlabs/php_codesniffer": "^3.13.6",
+		"wp-coding-standards/wpcs": "^3.4.1",
+		"phpcompatibility/phpcompatibility-wp": "^2.1"
+	},
+	"scripts": {
+		"lint:php": "phpcs --standard=WordPress .",
+		"lint:php:fix": "phpcbf --standard=WordPress .",
+		"phpcs": "phpcs --standard=WordPress",
+		"phpcbf": "phpcbf --standard=WordPress",
+		"check-php-compat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --ignore=*/vendor/*,*/node_modules/* ."
+	},
+	"autoload": {
+		"psr-4": {
+			"the-liminal-stairs\\": "inc/"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"composer/installers": true
+		}
+	}
+}
+
+--- FILE: ./config/webpack.config.js ---
+process.env.WP_SRC_DIRECTORY = "assets/js/src";
+
+const defaultConfig = require("@wordpress/scripts/config/webpack.config");
+const path = require("path");
+
+module.exports = {
+  ...defaultConfig,
+  entry: {
+    main: ["./assets/js/src/main.js", "./assets/scss/main.scss"],
+    editor: ["./assets/js/src/editor.js", "./assets/scss/editor.scss"],
+    blocks: "./assets/js/src/blocks.js",
+  },
+  output: {
+    filename: "[name].bundle.js",
+    path: path.resolve(process.cwd(), "assets/js/dist"),
+  },
+  module: {
+    ...defaultConfig.module,
+    rules: [
+      ...defaultConfig.module.rules,
+      {
+        test: /\.(js|jsx)$/,
+        exclude: /node_modules/,
+        type: "javascript/auto",
+      },
+    ],
+  },
+  resolve: {
+    ...defaultConfig.resolve,
+    alias: {
+      ...defaultConfig.resolve?.alias,
+      "@scss": path.resolve(process.cwd(), "assets/scss"),
+      "@js": path.resolve(process.cwd(), "assets/js/src"),
+    },
+  },
+};
+
+--- FILE: ./footer.php ---
+<?php
+/**
+ * The template for displaying the footer.
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+?>
+</div> <!--main id="main" class="flex-grow-1" -->
+
+<footer id="colophon" class="site-footer border-top py-4 mt-auto bg-body-tertiary">
+	<div class="container">
+		<div class="d-flex flex-col align-items-center gap-2 text-body-secondary small">
+			<div class="automattic-credit">
+				<?php
+				$theliminalstairs_words = array( 
+					'Production',
+					'Joint',
+					'Medley', 
+					'Experiment',
+					'Invention',
+					'Creation',
+					'Thingamajig',
+					'Opus', 
+					'Brainchild',
+					'Contraption' );
+				$theliminalstairs_random_word = $theliminalstairs_words[
+					array_rand( 
+						$theliminalstairs_words ) ];
+					printf(
+						esc_html__( 'An %1$s %2$s', 'theliminalstairs' ),
+						'<a class="link-secondary link-underline-opacity-0link-underline-opacity-100-hover" href="https://automattic.com"
+						id="automattic-credit-logo">Automattic</a>', esc_html( $theliminalstairs_random_word ) ); ?>
+					</div><!-- .automattic-credit -->
+					<div class="site-info">
+						<?php do_action( 'theliminalstairs_credits' ); ?>
+						<a class="link-secondary link-underline-opacity-0 link-underline-opacity-100-hover" href="<?php echo esc_url( __(
+							'https://wordpress.org', 'theliminalstairs' ) ); ?>" title="<?php esc_attr_e( 'A Semantic Personal Publishing Platform', 'theliminalstairs' ); ?>" rel="generator">
+							<?php printf( esc_html__( 'Proudly powered by %s', 'theliminalstairs' ), 'WordPress' );
+						?>
+					</a>
+				</div><!-- .site-info -->
+
+			</div>
+		</div><!-- .container -->
+	</footer><!-- #colophon .site-footer -->
+</div><!-- #page .hfeed .site -->
+
+<?php wp_footer(); ?>
+
+</body>
+</html>
+
+--- FILE: ./functions.php ---
+<?php
+/**
+ * The Liminal Stairs functions and definitions
+ *
+ * @link https://wordpress.org
+ *
+ * @package The_Liminal_Stairs
+ */
+
+if ( ! defined( 'THELIMINALSTAIRS' ) ) {
+	define( 'THELIMINALSTAIRS', '1.0.0' );
+}
+
+require_once __DIR__ . '/inc/template-functions.php';
+require_once __DIR__ . '/inc/template-tags.php';
+
+/**
+ * Sets up theme defaults and registers support for various WordPress features.
+ */
+function theliminalstairs_setup() {
+	load_theme_textdomain( 'theliminalstairs', get_template_directory() . '/languages' );
+
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+
+	register_nav_menus(
+		array(
+			'primary' => esc_html__( 'Primary Menu', 'theliminalstairs' ),
+			'footer'  => esc_html__( 'Footer Menu', 'theliminalstairs' ),
+		)
+	);
+
+	add_theme_support(
+		'html5',
+		array(
+			'search-form',
+			'comment-form',
+			'comment-list',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+		)
+	);
+
+	add_theme_support(
+		'custom-background',
+		apply_filters(
+			'theliminalstairs_custom_background_args',
+			array(
+				'default-color' => 'ffffff',
+				'default-image' => '',
+			)
+		)
+	);
+
+	add_theme_support( 'customize-selective-refresh-widgets' );
+
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 250,
+			'width'       => 250,
+			'flex-width'  => true,
+			'flex-height' => true,
+		)
+	);
+
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/js/dist/editor.css' );
+}
+add_action( 'after_setup_theme', 'theliminalstairs_setup' );
+
+/**
+ * Set the content width in pixels, aligned to Bootstrap 6's `lg:col-8` column.
+ */
+function theliminalstairs_content_width() {
+	$GLOBALS['content_width'] = apply_filters( 'theliminalstairs_content_width', 856 );
+}
+add_action( 'after_setup_theme', 'theliminalstairs_content_width', 0 );
+
+/**
+ * Register widget area with Bootstrap 6 card wrappers.
+ */
+function theliminalstairs_widgets_init() {
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Sidebar', 'theliminalstairs' ),
+			'id'            => 'sidebar-1',
+			'description'   => esc_html__( 'Add widgets here.', 'theliminalstairs' ),
+			'before_widget' => '<section id="%1$s" class="widget card %2$s"><div class="card-body">',
+			'after_widget'  => '</div></section>',
+			'before_title'  => '<h2 class="widget-title h5 card-title mb-3">',
+			'after_title'   => '</h2>',
+		)
+	);
+}
+add_action( 'widgets_init', 'theliminalstairs_widgets_init' );
+
+/**
+ * Enqueue compiled Webpack styles and scripts.
+ */
+function theliminalstairs_scripts() {
+	$asset_path = get_template_directory() . '/assets/js/dist/main.bundle.asset.php';
+	$asset_file = file_exists( $asset_path )
+		? include $asset_path
+		: array(
+			'dependencies' => array(),
+			'version'      => THELIMINALSTAIRS,
+		);
+
+	wp_enqueue_style(
+		'theliminalstairs-main',
+		get_template_directory_uri() . '/assets/js/dist/main.css',
+		array(),
+		$asset_file['version']
+	);
+	wp_style_add_data( 'theliminalstairs-main', 'rtl', 'replace' );
+
+	wp_enqueue_style(
+		'theliminalstairs-style',
+		get_stylesheet_uri(),
+		array( 'theliminalstairs-main' ),
+		THELIMINALSTAIRS
+	);
+
+	wp_enqueue_script(
+		'theliminalstairs-main',
+		get_template_directory_uri() . '/assets/js/dist/main.bundle.js',
+		$asset_file['dependencies'],
+		$asset_file['version'],
+		true
+	);
+
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'theliminalstairs_scripts' );
+
+/**
+ * Add Bootstrap `.nav-item` and `.dropdown` classes to primary menu <li> elements.
+ */
+function theliminalstairs_nav_menu_css_class( $classes, $item, $args ) {
+	if ( isset( $args->theme_location ) && 'primary' === $args->theme_location ) {
+		$classes[] = 'nav-item';
+
+		if ( in_array( 'menu-item-has-children', $classes, true ) ) {
+			$classes[] = 'dropdown';
+		}
+	}
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'theliminalstairs_nav_menu_css_class', 10, 3 );
+
+/**
+ * Add Bootstrap `.nav-link`, `.active`, and dropdown attributes to primary menu <a> elements.
+ */
+function theliminalstairs_nav_menu_link_attributes( $atts, $item, $args ) {
+	if ( isset( $args->theme_location ) && 'primary' === $args->theme_location ) {
+		$existing_class = isset( $atts['class'] ) ? $atts['class'] . ' ' : '';
+		$active_class   = in_array( 'current-menu-item', $item->classes, true ) ? ' active' : '';
+		$is_dropdown    = in_array( 'menu-item-has-children', $item->classes, true );
+
+		$atts['class'] = trim( $existing_class . 'nav-link' . $active_class . ( $is_dropdown ? ' dropdown-toggle' : '' ) );
+
+		if ( $active_class ) {
+			$atts['aria-current'] = 'page';
+		}
+
+		if ( $is_dropdown ) {
+			$atts['data-bs-toggle'] = 'dropdown';
+			$atts['aria-expanded']  = 'false';
+			$atts['role']           = 'button';
+		}
+	}
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'theliminalstairs_nav_menu_link_attributes', 10, 3 );
+
+/**
+ * Add Bootstrap `.dropdown-menu` class to submenu <ul> elements.
+ */
+function theliminalstairs_nav_menu_submenu_css_class( $classes, $args ) {
+	if ( isset( $args->theme_location ) && 'primary' === $args->theme_location ) {
+		$classes[] = 'dropdown-menu';
+	}
+	return $classes;
+}
+add_filter( 'nav_menu_submenu_css_class', 'theliminalstairs_nav_menu_submenu_css_class', 10, 2 );
+
+/**
+ * Render all WordPress search forms as Bootstrap 6 input groups.
+ */
+function theliminalstairs_search_form() {
+	$unique_id = wp_unique_id( 'search-form-' );
+
+	return sprintf(
+		'<form role="search" method="get" class="search-form" action="%1$s">
+		<label class="visually-hidden" for="%2$s">%3$s</label>
+		<div class="input-group">
+		<input type="search" id="%2$s" class="search-field form-control" placeholder="%4$s" value="%5$s" name="s">
+		<button type="submit" class="search-submit btn btn-primary">%6$s</button>
+		</div>
+		</form>',
+		esc_url( home_url( '/' ) ),
+		esc_attr( $unique_id ),
+		esc_html_x( 'Search for:', 'label', 'theliminalstairs' ),
+		esc_attr_x( 'Search &hellip;', 'placeholder', 'theliminalstairs' ),
+		get_search_query(),
+		esc_html_x( 'Search', 'submit button', 'theliminalstairs' )
+	);
+}
+add_filter( 'get_search_form', 'theliminalstairs_search_form' );
+
+/**
+ * Style posts, post, and comments navigation wrappers with Bootstrap 6 flex utilities.
+ */
+function theliminalstairs_navigation_markup_template() {
+	return '
+	<nav class="navigation %1$s" aria-label="%4$s">
+	<h2 class="visually-hidden">%2$s</h2>
+	<div class="nav-links d-flex flex-wrap justify-content-between gap-2">%3$s</div>
+	</nav>';
+}
+add_filter( 'navigation_markup_template', 'theliminalstairs_navigation_markup_template', 10, 2 );
+
+/**
+ * Add Bootstrap button classes to archive and comment pagination links.
+ */
+function theliminalstairs_nav_link_attributes() {
+	return 'class="btn btn-outline-secondary"';
+}
+add_filter( 'next_posts_link_attributes', 'theliminalstairs_nav_link_attributes' );
+add_filter( 'previous_posts_link_attributes', 'theliminalstairs_nav_link_attributes' );
+add_filter( 'next_comments_link_attributes', 'theliminalstairs_nav_link_attributes' );
+add_filter( 'previous_comments_link_attributes', 'theliminalstairs_nav_link_attributes' );
+
+/**
+ * Style default WordPress comment form inputs for Bootstrap 6.
+ */
+function theliminalstairs_comment_form_fields( $fields ) {
+	$commenter = wp_get_current_commenter();
+	$req       = get_option( 'require_name_email' );
+	$html_req  = $req ? ' required' : '';
+
+	$fields['author'] = sprintf(
+		'<div class="mb-3"><label for="author" class="form-label">%s%s</label>
+		<input id="author" name="author" type="text" class="form-control" value="%s" size="30" maxlength="245" autocomplete="name"%s>
+		</div>',
+		esc_html__( 'Name', 'theliminalstairs' ),
+		$req ? ' <span class="text-danger">*</span>' : '',
+		esc_attr( $commenter['comment_author'] ),
+		$html_req
+	);
+
+	$fields['email'] = sprintf(
+		'<div class="mb-3"><label for="email" class="form-label">%s%s</label>
+		<input id="email" name="email" type="email" class="form-control" value="%s" size="30" maxlength="100" aria-describedby="email-notes" autocomplete="email"%s></div>',
+		esc_html__( 'Email', 'theliminalstairs' ),
+		$req ? ' <span class="text-danger">*</span>' : '',
+		esc_attr( $commenter['comment_author_email'] ),
+		$html_req
+	);
+
+	$fields['url'] = sprintf(
+		'<div class="mb-3"><label for="url" class="form-label">%s</label>
+		<input id="url" name="url" type="url" class="form-control" value="%s" size="30" maxlength="200" autocomplete="url"></div>',
+		esc_html__( 'Website', 'theliminalstairs' ),
+		esc_attr( $commenter['comment_author_url'] )
+	);
+
+	if ( isset( $fields['cookies'] ) ) {
+		$consent           = empty( $commenter['comment_author_email'] ) ? '' : ' checked';
+		$fields['cookies'] = sprintf(
+			'<div class="form-check mb-3"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" class="form-check-input" value="yes"%s>
+			<label for="wp-comment-cookies-consent" class="form-check-label">%s</label></div>',
+			$consent,
+			esc_html__( 'Save my name, email, and website in this browser for the next time I comment.', 'theliminalstairs' )
+		);
+	}
+
+	return $fields;
+}
+add_filter( 'comment_form_default_fields', 'theliminalstairs_comment_form_fields' );
+
+/**
+ * Load WooCommerce compatibility file.
+ */
+if ( class_exists( 'WooCommerce' ) ) {
+	require get_template_directory() . '/inc/woocommerce.php';
+}
+
+--- FILE: ./gulpfile.js ---
+/* eslint-env node */
+const gulp = require( 'gulp' );
+const browserSync = require( 'browser-sync' ).create();
+const fs = require( 'fs' );
+const packageJson = require( './package.json' );
+
+
+// Paths
+const paths = {
+	images: 'assets/images/**/*',
+	dist: {
+		images: 'assets/images',
+	},
+};
+
+// BrowserSync
+function browserSyncInit() {
+	browserSync.init( {
+		proxy: process.env.WP_HOME || 'http://localhost:10000',
+		files: [ './**/*.php', './assets/js/dist/*.js', './assets/css/*.css' ],
+		injectChanges: true,
+		notify: false,
+		open: false,
+	} );
+}
+
+// Image optimization
+async function optimizeImages() {
+	const imagemin = ( await import( 'gulp-imagemin' ) ).default;
+	return gulp
+		.src( paths.images )
+		.pipe( imagemin() )
+		.pipe( gulp.dest( paths.dist.images ) )
+		.pipe( browserSync.stream() );
+}
+
+// Version sync
+function syncVersion() {
+	const version = packageJson.version;
+
+	// Update style.css
+	const styleContent = `/*
+Theme Name:   The Liminal Stairs
+Theme URI:    https://your-website.com
+Author:       Your Name
+Author URI:   https://your-website.com
+Version:      ${ version }
+Text Domain:  theliminalstairs
+*/`;
+	fs.promises.writeFile( 'style.css', styleContent );
+
+	// Update theme.json if it exists
+	try {
+		const themeJson = require( './theme.json' );
+		themeJson.version = version;
+		fs.promises.writeFile(
+			'theme.json',
+			JSON.stringify( themeJson, null, 2 )
+		);
+	} catch ( e ) {
+		// theme.json doesn't exist, that's fine
+	}
+}
+
+// Create theme zip
+async function createZip() {
+	const themeName = 'theliminalstairs';
+	const version = packageJson.version;
+	const outputName = `${ themeName }-${ version }.zip`;
+	const zip = ( await import( 'gulp-zip' ) ).default;
+
+	return gulp
+		.src( [
+			'**/*',
+			'!node_modules/**',
+			'!assets/js/src/**',
+			'!assets/scss/**',
+			'!gulpfile.js',
+			'!package.json',
+			'!package-lock.json',
+			'!.git/**',
+			'!.gitignore',
+			'!scripts/**',
+			'!webpack.config.js',
+			'!CHANGELOG.md',
+		] )
+		.pipe( zip( outputName ) )
+		.pipe( gulp.dest( './' ) );
+}
+
+// Watch task
+function watch() {
+	gulp.watch( paths.images, optimizeImages );
+}
+
+// Export tasks
+exports.images = optimizeImages;
+exports.zip = createZip;
+exports[ 'version-sync' ] = syncVersion;
+exports.watch = watch;
+exports.browserSync = browserSyncInit;
+
+// Default task (development)
+exports.default = gulp.parallel( watch, browserSyncInit );
+
+// Build task
+exports.build = gulp.series( optimizeImages );
+
+--- FILE: ./header.php ---
+<?php
+/**
+ * The Header for our theme.
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content= "width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org">
+
+	<?php wp_head(); ?>
+</head>
+
+<body class="<?php body_class(); ?>">
+	<?php wp_body_open(); ?>
+	<div id="page" class="hfeed site d-flex flex-column min-vh-100">
+		<a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-body text-body z-3" href="#content">
+			<?php esc_html_e( 'Skip to content', 'theliminalstairs' ); ?>
+		</a>
+		
+<header id="masthead" class="site-header border-bottom bg-body">
+	<nav id="site-navigation" class="site-navigation main-navigation navbar navbar-expand-lg" aria-label="<?php esc_attr_e( 'Primary Navigation', 'theliminalstairs' ); ?>">
+		<div class="container">
+			<?php if ( has_custom_logo() ) : ?>
+				<?php the_custom_logo(); ?>
+			<?php else : ?>
+				<a class="navbar-brand fw-bold" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+					<?php bloginfo( 'name' ); ?>
+				</a>
+			<?php endif; ?>
+
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavbar" aria-controls="primaryNavbar" aria-expanded="false" aria-label="<?php esc_attr_e( 'Toggle navigation', 'theliminalstairs' ); ?>">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="primaryNavbar">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'menu_class'     => 'navbar-nav ms-auto mb-2 mb-lg-0',
+						'fallback_cb'    => false,
+						'depth'          => 2,
+					)
+				);
+				?>
+			</div>
+		</div>
+	</nav>
+</header><!-- #masthead .site-header -->
+
+		<div id="main" class="flex-grow-1">
+
+--- FILE: ./image.php ---
+<?php
+/**
+ * The template for displaying image attachments.
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+get_header();
+?>
+
+	<main id="primary" class="site-main site-content image-attachment container py-5">
+		<div id="content" class="row justify-content-center">
+			<div class="col-12 lg:col-10">
+
+				<?php
+				while ( have_posts() ) :
+					the_post();
+					?>
+
+					<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+						<header class="entry-header page-header mb-4 pb-3 border-bottom">
+							<?php the_title( '<h1 class="entry-title page-title display-5 fw-bold">', '</h1>' ); ?>
+
+							<div class="entry-meta d-flex flex-wrap align-items-center gap-2 mt-2 small text-body-secondary">
+								<?php
+								$theliminalstairs_metadata   = wp_get_attachment_metadata();
+								$theliminalstairs_width      = isset( $theliminalstairs_metadata['width'] ) ? $theliminalstairs_metadata['width'] : '';
+								$theliminalstairs_height     = isset( $theliminalstairs_metadata['height'] ) ? $theliminalstairs_metadata['height'] : '';
+								$theliminalstairs_parent_id  = wp_get_post_parent_id( get_the_ID() );
+
+								if ( $theliminalstairs_parent_id ) {
+									printf(
+										/* translators: 1: date datetime, 2: formatted date, 3: full image URL, 4: width, 5: height, 6: parent URL, 7: parent title. */
+										wp_kses_post( __( 'Published <span class="entry-date"><time class="entry-date" datetime="%1$s">%2$s</time></span> at <a class="link-secondary" href="%3$s" title="Link to full-size image">%4$s &times; %5$s</a> in <a class="link-secondary" href="%6$s" title="Return to %7$s" rel="gallery">%7$s</a>', 'theliminalstairs' ) ),
+										esc_attr( get_the_date( DATE_W3C ) ),
+										esc_html( get_the_date() ),
+										esc_url( wp_get_attachment_url() ),
+										esc_html( $theliminalstairs_width ),
+										esc_html( $theliminalstairs_height ),
+										esc_url( get_permalink( $theliminalstairs_parent_id ) ),
+										esc_html( get_the_title( $theliminalstairs_parent_id ) )
+									);
+								} else {
+									printf(
+										/* translators: 1: date datetime, 2: formatted date, 3: full image URL, 4: width, 5: height. */
+										wp_kses_post( __( 'Published <span class="entry-date"><time class="entry-date" datetime="%1$s">%2$s</time></span> at <a class="link-secondary" href="%3$s" title="Link to full-size image">%4$s &times; %5$s</a>', 'theliminalstairs' ) ),
+										esc_attr( get_the_date( DATE_W3C ) ),
+										esc_html( get_the_date() ),
+										esc_url( wp_get_attachment_url() ),
+										esc_html( $theliminalstairs_width ),
+										esc_html( $theliminalstairs_height )
+									);
+								}
+
+								edit_post_link(
+									esc_html__( 'Edit', 'theliminalstairs' ),
+									'<span class="edit-link ms-auto">',
+									'</span>'
+								);
+								?>
+							</div><!-- .entry-meta -->
+
+							<nav id="image-navigation" class="d-flex justify-content-between align-items-center gap-2 mt-3" aria-label="<?php esc_attr_e( 'Image navigation', 'theliminalstairs' ); ?>">
+								<span class="previous-image"><?php previous_image_link( false, esc_html__( '&larr; Previous', 'theliminalstairs' ) ); ?></span>
+								<span class="next-image"><?php next_image_link( false, esc_html__( 'Next &rarr;', 'theliminalstairs' ) ); ?></span>
+							</nav><!-- #image-navigation -->
+						</header><!-- .entry-header -->
+
+						<div class="entry-content">
+
+							<figure class="entry-attachment figure d-block text-center my-4">
+								<div class="attachment">
+									<?php
+									$theliminalstairs_attachments = array_values(
+										get_children(
+											array(
+												'post_parent'    => $theliminalstairs_parent_id,
+												'post_status'    => 'inherit',
+												'post_type'      => 'attachment',
+												'post_mime_type' => 'image',
+												'order'          => 'ASC',
+												'orderby'        => 'menu_order ID',
+											)
+										)
+									);
+									foreach ( $theliminalstairs_attachments as $k => $attachment ) {
+										if ( $attachment->ID === get_the_ID() ) {
+											break;
+										}
+									}
+									$k++;
+
+									if ( count( $theliminalstairs_attachments ) > 1 ) {
+										if ( isset( $theliminalstairs_attachments[ $k ] ) ) {
+											$theliminalstairs_next_attachment_url = get_attachment_link( $theliminalstairs_attachments[ $k ]->ID );
+										} else {
+											$theliminalstairs_next_attachment_url = get_attachment_link( $theliminalstairs_attachments[0]->ID );
+										}
+									} else {
+										$theliminalstairs_next_attachment_url = wp_get_attachment_url();
+									}
+
+									$theliminalstairs_attachment_size = apply_filters( 'theliminalstairs_attachment_size', array( 1200, 1200 ) );
+									?>
+
+									<a href="<?php echo esc_url( $theliminalstairs_next_attachment_url ); ?>" title="<?php the_title_attribute(); ?>" rel="attachment">
+										<?php
+										echo wp_get_attachment_image(
+											get_the_ID(),
+											$theliminalstairs_attachment_size,
+											false,
+											array(
+												'class' => 'img-fluid rounded shadow-sm',
+											)
+										);
+										?>
+									</a>
+								</div><!-- .attachment -->
+
+								<?php if ( has_excerpt() ) : ?>
+									<figcaption class="entry-caption figure-caption mt-2">
+										<?php the_excerpt(); ?>
+									</figcaption><!-- .entry-caption -->
+								<?php endif; ?>
+							</figure><!-- .entry-attachment -->
+
+							<?php
+							the_content();
+
+							wp_link_pages(
+								array(
+									'before' => '<div class="page-links mt-4 pt-3 border-top">' . esc_html__( 'Pages:', 'theliminalstairs' ),
+									'after'  => '</div>',
+								)
+							);
+							?>
+
+						</div><!-- .entry-content -->
+
+						<footer class="entry-footer entry-meta mt-4 pt-3 border-top d-flex flex-wrap align-items-center gap-2 small text-body-secondary">
+							<?php if ( comments_open() && pings_open() ) : ?>
+								<span>
+									<?php
+									printf(
+										wp_kses_post( __( '<a class="comment-link" href="#respond" title="Post a comment">Post a comment</a> or leave a trackback: <a class="trackback-link" href="%s" title="Trackback URL for your post" rel="trackback">Trackback URL</a>.', 'theliminalstairs' ) ),
+										esc_url( get_trackback_url() )
+									);
+									?>
+								</span>
+							<?php elseif ( ! comments_open() && pings_open() ) : ?>
+								<span>
+									<?php
+									printf(
+										wp_kses_post( __( 'Comments are closed, but you can leave a trackback: <a class="trackback-link" href="%s" title="Trackback URL for your post" rel="trackback">Trackback URL</a>.', 'theliminalstairs' ) ),
+										esc_url( get_trackback_url() )
+									);
+									?>
+								</span>
+							<?php elseif ( comments_open() && ! pings_open() ) : ?>
+								<span>
+									<?php echo wp_kses_post( __( 'Trackbacks are closed, but you can <a class="comment-link" href="#respond" title="Post a comment">post a comment</a>.', 'theliminalstairs' ) ); ?>
+								</span>
+							<?php elseif ( ! comments_open() && ! pings_open() ) : ?>
+								<span>
+									<?php esc_html_e( 'Both comments and trackbacks are currently closed.', 'theliminalstairs' ); ?>
+								</span>
+							<?php endif; ?>
+
+							<?php
+							edit_post_link(
+								esc_html__( 'Edit', 'theliminalstairs' ),
+								'<span class="edit-link ms-auto">',
+								'</span>'
+							);
+							?>
+						</footer><!-- .entry-meta -->
+					</article><!-- #post-<?php the_ID(); ?> -->
+
+					<?php
+					if ( comments_open() || get_comments_number() ) :
+						comments_template();
+					endif;
+					?>
+
+				<?php endwhile; ?>
+
+			</div><!-- .col -->
+		</div><!-- #content -->
+	</main><!-- #primary -->
+
+<?php
+get_footer();
+
+--- FILE: ./inc/template-functions.php ---
+<?php
+/**
+ * Functions which enhance the theme by hooking into WordPress
+ *
+ * @package The_Liminal_Stairs
+ */
+
+/**
+ * Get theme asset URL.
+ *
+ * @param string $path Relative path inside /assets/.
+ * @return string
+ */
+function theliminalstairs_asset( $path ) {
+	return get_template_directory_uri() . '/assets/' . ltrim( $path, '/' );
+}
+
+/**
+ * Display ACF flexible content sections if ACF is active.
+ *
+ * @param string $field_name Flexible content field name.
+ */
+function theliminalstairs_flexible_content( $field_name = 'flexible_content' ) {
+	if ( function_exists( 'have_rows' ) && have_rows( $field_name ) ) {
+		while ( have_rows( $field_name ) ) {
+			the_row();
+			get_template_part( 'template-parts/flexible/' . get_row_layout() );
+		}
+	}
+}
+
+/**
+ * Output an inline SVG from bootstrap-icons.
+ *
+ * @param string $name  Icon filename without .svg extension.
+ * @param string $class Optional wrapper CSS classes.
+ */
+function theliminalstairs_icon( $name, $class = '' ) {
+	$icon_path = get_template_directory() . '/node_modules/bootstrap-icons/icons/' . sanitize_file_name( $name ) . '.svg';
+	if ( file_exists( $icon_path ) ) {
+		echo '<span class="icon ' . esc_attr( $class ) . '">';
+		include $icon_path; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable
+		echo '</span>';
+	}
+}
+
+/**
+ * Adds custom classes to the array of body classes.
+ *
+ * @param array $classes Classes for the body element.
+ * @return array
+ */
+function theliminalstairs_body_classes( $classes ) {
+	if ( is_multi_author() ) {
+		$classes[] = 'group-blog';
+	}
+
+	if ( ! is_singular() ) {
+		$classes[] = 'hfeed';
+	}
+
+	if ( ! is_active_sidebar( 'sidebar-1' ) ) {
+		$classes[] = 'no-sidebar';
+	}
+
+	return $classes;
+}
+add_filter( 'body_class', 'theliminalstairs_body_classes' );
+
+/**
+ * Add a pingback URL auto-discovery header for single posts, pages, or attachments.
+ */
+function theliminalstairs_pingback_header() {
+	if ( is_singular() && pings_open() ) {
+		printf( '<link rel="pingback" href="%s">', esc_url( get_bloginfo( 'pingback_url' ) ) );
+	}
+}
+add_action( 'wp_head', 'theliminalstairs_pingback_header' );
+
+/**
+ * Jump directly to #main when navigating next/previous image attachments.
+ *
+ * @param string $url Attachment page URL.
+ * @param int    $id  Attachment post ID.
+ * @return string
+ */
+function theliminalstairs_enhanced_image_navigation( $url, $id ) {
+	if ( ! is_attachment() && ! wp_attachment_is_image( $id ) ) {
+		return $url;
+	}
+
+	$image = get_post( $id );
+	if ( ! empty( $image->post_parent ) && $image->post_parent !== $id ) {
+		$url .= '#main';
+	}
+
+	return $url;
+}
+add_filter( 'attachment_link', 'theliminalstairs_enhanced_image_navigation', 10, 2 );
+
+--- FILE: ./inc/template-tags.php ---
+<?php
+/**
+ * Custom template tags for this theme.
+ *
+ * Eventually, some of the functionality here could be replaced by core features.
+ *
+ * @package The_Liminal_Stairs
+ */
+
+if ( ! function_exists( 'theliminalstairs_posted_on' ) ) :
+	/**
+	 * Prints HTML with meta information for the current post-date/time.
+	 */
+	function theliminalstairs_posted_on() {
+		$time_string = '<time class="entry-date published updated" datetime="%1$s">%2$s</time>';
+		if ( get_the_time( 'U' ) !== get_the_modified_time( 'U' ) ) {
+			$time_string = '<time class="entry-date published" datetime="%1$s">%2$s</time><time class="updated visually-hidden" datetime="%3$s">%4$s</time>';
+		}
+
+		$time_string = sprintf(
+			$time_string,
+			esc_attr( get_the_date( DATE_W3C ) ),
+			esc_html( get_the_date() ),
+			esc_attr( get_the_modified_date( DATE_W3C ) ),
+			esc_html( get_the_modified_date() )
+		);
+
+		$posted_on = sprintf(
+			/* translators: %s: post date. */
+			esc_html_x( 'Posted on %s', 'post date', 'theliminalstairs' ),
+			'<a class="text-decoration-none link-secondary" href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . $time_string . '</a>'
+		);
+
+		echo '<span class="posted-on text-body-secondary small">' . $posted_on . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+endif;
+
+if ( ! function_exists( 'theliminalstairs_posted_by' ) ) :
+	/**
+	 * Prints HTML with meta information for the current author.
+	 */
+	function theliminalstairs_posted_by() {
+		$byline = sprintf(
+			/* translators: %s: post author. */
+			esc_html_x( 'by %s', 'post author', 'theliminalstairs' ),
+			'<span class="author vcard"><a class="url fn n text-decoration-none link-secondary fw-medium" href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a></span>'
+		);
+
+		echo '<span class="byline text-body-secondary small"> ' . $byline . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+endif;
+
+if ( ! function_exists( 'theliminalstairs_entry_footer' ) ) :
+	/**
+	 * Prints HTML with meta information for the categories, tags and comments.
+	 */
+	function theliminalstairs_entry_footer() {
+		echo '<div class="d-flex flex-wrap align-items-center gap-3 small text-body-secondary">';
+
+		// Hide category and tag text for pages.
+		if ( 'post' === get_post_type() ) {
+			/* translators: used between list items, there is a space after the comma */
+			$categories_list = get_the_category_list( esc_html__( ', ', 'theliminalstairs' ) );
+			if ( $categories_list ) {
+				/* translators: 1: list of categories. */
+				printf( '<span class="cat-links">' . esc_html__( 'Posted in %1$s', 'theliminalstairs' ) . '</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+
+			/* translators: used between list items, there is a space after the comma */
+			$tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'theliminalstairs' ) );
+			if ( $tags_list ) {
+				/* translators: 1: list of tags. */
+				printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'theliminalstairs' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+		}
+
+		if ( ! is_single() && ! post_password_required() && ( comments_open() || get_comments_number() ) ) {
+			echo '<span class="comments-link">';
+			comments_popup_link(
+				sprintf(
+					wp_kses(
+						/* translators: %s: post title */
+						__( 'Leave a Comment<span class="visually-hidden"> on %s</span>', 'theliminalstairs' ),
+						array(
+							'span' => array(
+								'class' => array(),
+							),
+						)
+					),
+					wp_kses_post( get_the_title() )
+				)
+			);
+			echo '</span>';
+		}
+
+		edit_post_link(
+			sprintf(
+				wp_kses(
+					/* translators: %s: Name of current post. Only visible to screen readers */
+					__( 'Edit <span class="visually-hidden">%s</span>', 'theliminalstairs' ),
+					array(
+						'span' => array(
+							'class' => array(),
+						),
+					)
+				),
+				wp_kses_post( get_the_title() )
+			),
+			'<span class="edit-link ms-auto">',
+			'</span>'
+		);
+
+		echo '</div>';
+	}
+endif;
+
+if ( ! function_exists( 'theliminalstairs_post_thumbnail' ) ) :
+	/**
+	 * Displays an optional post thumbnail.
+	 *
+	 * Wraps the post thumbnail in an anchor element on index views, or a div
+	 * element when on single views.
+	 */
+	function theliminalstairs_post_thumbnail() {
+		if ( post_password_required() || is_attachment() || ! has_post_thumbnail() ) {
+			return;
+		}
+
+		if ( is_singular() ) :
+			?>
+
+			<div class="post-thumbnail my-4">
+				<?php
+				the_post_thumbnail(
+					'large',
+					array(
+						'class' => 'img-fluid rounded',
+					)
+				);
+				?>
+			</div><!-- .post-thumbnail -->
+
+		<?php else : ?>
+
+			<a class="post-thumbnail d-block mb-3 overflow-hidden rounded" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
+				<?php
+				the_post_thumbnail(
+					'medium_large',
+					array(
+						'class' => 'img-fluid w-100',
+						'alt'   => the_title_attribute(
+							array(
+								'echo' => false,
+							)
+						),
+					)
+				);
+				?>
+			</a>
+
+			<?php
+		endif; // End is_singular().
+	}
+endif;
+
+if ( ! function_exists( 'wp_body_open' ) ) :
+	/**
+	 * Shim for sites older than 5.2.
+	 *
+	 * @link https://wordpress.org
+	 */
+	function wp_body_open() {
+		do_action( 'wp_body_open' );
+	}
+endif;
+
+--- FILE: ./inc/tweaks.php ---
+<?php
+/**
+ * Custom functions that act independently of the theme templates.
+ *
+ * Eventually, some of the functionality here could be replaced by core features.
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+/**
+ * Get our wp_nav_menu() fallback, wp_page_menu(), to show a home link.
+ *
+ * @param array $args Configuration arguments.
+ * @return array
+ */
+function theliminalstairs_page_menu_args( $args ) {
+	$args['show_home'] = true;
+	return $args;
+}
+add_filter( 'wp_page_menu_args', 'theliminalstairs_page_menu_args' );
+
+/**
+ * Adds custom classes to the array of body classes.
+ *
+ * @param array $classes Classes for the body element.
+ * @return array
+ */
+function theliminalstairs_body_classes( $classes ) {
+	// Adds a class of group-blog to blogs with more than 1 published author.
+	if ( is_multi_author() ) {
+		$classes[] = 'group-blog';
+	}
+
+	// Adds a class of hfeed to non-singular pages.
+	if ( ! is_singular() ) {
+		$classes[] = 'hfeed';
+	}
+
+	// Adds a class of no-sidebar when there is no sidebar present.
+	if ( ! is_active_sidebar( 'sidebar-1' ) ) {
+		$classes[] = 'no-sidebar';
+	}
+
+	return $classes;
+}
+add_filter( 'body_class', 'theliminalstairs_body_classes' );
+
+/**
+ * Add a pingback URL auto-discovery header for single posts, pages, or attachments.
+ */
+function theliminalstairs_pingback_header() {
+	if ( is_singular() && pings_open() ) {
+		printf( '<link rel="pingback" href="%s">', esc_url( get_bloginfo( 'pingback_url' ) ) );
+	}
+}
+add_action( 'wp_head', 'theliminalstairs_pingback_header' );
+
+/**
+ * Filter in a link to a content ID attribute for the next/previous image links on image attachment pages.
+ *
+ * @param string $url Attachment page URL.
+ * @param int    $id  Attachment post ID.
+ * @return string
+ */
+function theliminalstairs_enhanced_image_navigation( $url, $id ) {
+	if ( ! is_attachment() && ! wp_attachment_is_image( $id ) ) {
+		return $url;
+	}
+
+	$image = get_post( $id );
+	if ( ! empty( $image->post_parent ) && $image->post_parent !== $id ) {
+		$url .= '#main';
+	}
+
+	return $url;
+}
+add_filter( 'attachment_link', 'theliminalstairs_enhanced_image_navigation', 10, 2 );
+
+--- FILE: ./inc/woocommerce.php ---
+<?php
+/**
+ * WooCommerce Compatibility File
+ *
+ * @link https://woocommerce.com/
+ *
+ * @package The_Liminal_Stairs
+ */
+
+/**
+ * WooCommerce setup function.
+ *
+ * @link
+ * https://docs.woocommerce.com/document/third-party-custom-theme-compatibility/
+ * @link
+ * https://github.com/woocommerce/woocommerce/wiki/Enabling-product-gallery-
+ * features-(zoom,-swipe,-lightbox)
+ * @link https://github.com/woocommerce/woocommerce/wiki/Declaring-WooCommerce-support-in-themes
+ *
+ * @return void
+ */
+function theliminalstairs_woocommerce_setup() {
+	add_theme_support(
+		'woocommerce',
+		array(
+			'thumbnail_image_width' => 300,
+			'single_image_width'    => 600,
+			'product_grid'          => array(
+				'default_rows'    => 3,
+				'min_rows'        => 1,
+				'default_columns' => 3,
+				'min_columns'     => 1,
+				'max_columns'     => 6,
+			),
+		)
+	);
+	add_theme_support( 'wc-product-gallery-zoom' );
+	add_theme_support( 'wc-product-gallery-lightbox' );
+	add_theme_support( 'wc-product-gallery-slider' );
+}
+add_action( 'after_setup_theme', 'theliminalstairs_woocommerce_setup' );
+
+/**
+ * WooCommerce specific scripts & stylesheets.
+ *
+ * @return void
+ */
+function theliminalstairs_woocommerce_scripts() {
+	wp_enqueue_style(
+		'theliminalstairs-woocommerce-style',
+		get_template_directory_uri() . '/woocommerce.css',
+		array( 'bootstrap' ),
+		_S_VERSION
+	);
+
+	$font_path   = WC()->plugin_url() . '/assets/fonts/';
+	$inline_font = '@font-face {
+			font-family: "star";
+			src: url("' . $font_path . 'star.eot");
+			src: url("' . $font_path . 'star.eot?#iefix")
+format("embedded-opentype"),
+				url("' . $font_path . 'star.woff") format("woff"),
+				url("' . $font_path . 'star.ttf") format("truetype"),
+				url("' . $font_path . 'star.svg#star") format("svg");
+			font-weight: normal;
+			font-style: normal;
+		}';
+
+	wp_add_inline_style( 'theliminalstairs-woocommerce-style', $inline_font );
+}
+add_action( 'wp_enqueue_scripts', 'theliminalstairs_woocommerce_scripts' );
+
+/**
+ * Disable the default WooCommerce stylesheet.
+ *
+ * @link https://docs.woocommerce.com/document/disable-the-default-stylesheet/
+ */
+add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
+
+/**
+ * Add 'woocommerce-active' class to the body tag.
+ *
+ * @param  array $classes CSS classes applied to the body tag.
+ * @return array $classes modified to include 'woocommerce-active' class.
+ */
+function theliminalstairs_woocommerce_active_body_class( $classes ) {
+	$classes[] = 'woocommerce-active';
+
+	return $classes;
+}
+add_filter( 'body_class', 'theliminalstairs_woocommerce_active_body_class' );
+
+/**
+ * Related Products Args.
+ *
+ * @param array $args related products args.
+ * @return array $args related products args.
+ */
+function theliminalstairs_woocommerce_related_products_args( $args ) {
+	$defaults = array(
+		'posts_per_page' => 3,
+		'columns'        => 3,
+	);
+
+	$args = wp_parse_args( $defaults, $args );
+
+	return $args;
+}
+add_filter( 'woocommerce_output_related_products_args',
+'theliminalstairs_woocommerce_related_products_args' );
+
+/**
+ * Remove default WooCommerce wrapper.
+ */
+remove_action( 'woocommerce_before_main_content',
+'woocommerce_output_content_wrapper', 10 );
+remove_action( 'woocommerce_after_main_content',
+'woocommerce_output_content_wrapper_end', 10 );
+
+if ( ! function_exists( 'theliminalstairs_woocommerce_wrapper_before' ) ) {
+	/**
+	 * Before Content.
+	 *
+	 * Wraps all WooCommerce content in Bootstrap 6 wrappers matching the theme
+markup.
+	 *
+	 * @return void
+	 */
+	function theliminalstairs_woocommerce_wrapper_before() {
+		?>
+		<div class="container py-5">
+			<div class="row gy-5">
+				<main id="primary" class="site-main col-12 lg:col-8">
+		<?php
+	}
+}
+add_action( 'woocommerce_before_main_content',
+'theliminalstairs_woocommerce_wrapper_before' );
+
+if ( ! function_exists( 'theliminalstairs_woocommerce_wrapper_after' ) ) {
+	/**
+	 * After Content.
+	 *
+	 * Closes the wrapping divs. Note: WooCommerce calls `woocommerce_sidebar`
+	 * (`get_sidebar()`) immediately after `woocommerce_after_main_content`,
+	 * so `.row` and `.container` are closed via `woocommerce_sidebar` priority
+20.
+	 *
+	 * @return void
+	 */
+	function theliminalstairs_woocommerce_wrapper_after() {
+		?>
+				</main><!-- #main -->
+		<?php
+	}
+}
+add_action( 'woocommerce_after_main_content',
+'theliminalstairs_woocommerce_wrapper_after' );
+
+if ( ! function_exists( 'theliminalstairs_woocommerce_close_grid' ) ) {
+	/**
+	 * Close the Bootstrap 6 grid container after WooCommerce renders
+`get_sidebar()`.
+	 *
+	 * @return void
+	 */
+	function theliminalstairs_woocommerce_close_grid() {
+		?>
+			</div><!-- .row -->
+		</div><!-- .container -->
+		<?php
+	}
+}
+add_action( 'woocommerce_sidebar', 'theliminalstairs_woocommerce_close_grid', 20
+);
+
+/**
+ * Sample implementation of the WooCommerce Mini Cart.
+ *
+ * You can add the WooCommerce Mini Cart to header.php like so:
+ *
+ * <?php
+ * if ( function_exists( 'theliminalstairs_woocommerce_header_cart' ) ) {
+ *     theliminalstairs_woocommerce_header_cart();
+ * }
+ * ?>
+ */
+
+if ( ! function_exists( 'theliminalstairs_woocommerce_cart_link_fragment' ) ) {
+	/**
+	 * Cart Fragments.
+	 *
+	 * Ensure cart contents update when products are added to the cart via AJAX.
+	 *
+	 * @param array $fragments Fragments to refresh via AJAX.
+	 * @return array Fragments to refresh via AJAX.
+	 */
+	function theliminalstairs_woocommerce_cart_link_fragment( $fragments ) {
+		ob_start();
+		theliminalstairs_woocommerce_cart_link();
+		$fragments['a.cart-contents'] = ob_get_clean();
+
+		return $fragments;
+	}
+}
+add_filter( 'woocommerce_add_to_cart_fragments',
+'theliminalstairs_woocommerce_cart_link_fragment' );
+
+if ( ! function_exists( 'theliminalstairs_woocommerce_cart_link' ) ) {
+	/**
+	 * Cart Link.
+	 *
+	 * Displayed a link to the cart including the number of items present and
+the cart total.
+	 *
+	 * @return void
+	 */
+	function theliminalstairs_woocommerce_cart_link() {
+		?>
+		<a class="cart-contents nav-link d-inline-flex align-items-center gap-2"
+href="<?php echo esc_url( wc_get_cart_url() ); ?>" title="<?php esc_attr_e(
+'View your shopping cart', 'theliminalstairs' ); ?>">
+			<?php
+			$item_count_text = sprintf(
+				/* translators: number of items in the mini cart. */
+				_n( '%d item', '%d items',
+WC()->cart->get_cart_contents_count(), 'theliminalstairs' ),
+				WC()->cart->get_cart_contents_count()
+			);
+			?>
+			<span class="amount fw-semibold"><?php echo wp_kses_data(
+WC()->cart->get_cart_subtotal() ); ?></span>
+			<span class="count badge text-bg-secondary rounded-pill"><?php echo
+esc_html( $item_count_text ); ?></span>
+		</a>
+		<?php
+	}
+}
+
+if ( ! function_exists( 'theliminalstairs_woocommerce_header_cart' ) ) {
+	/**
+	 * Display Header Cart.
+	 *
+	 * @return void
+	 */
+	function theliminalstairs_woocommerce_header_cart() {
+		if ( is_cart() ) {
+			$class = 'current-menu-item nav-item';
+		} else {
+			$class = 'nav-item';
+		}
+		?>
+		<ul id="site-header-cart" class="site-header-cart navbar-nav">
+			<li class="<?php echo esc_attr( $class ); ?>">
+				<?php theliminalstairs_woocommerce_cart_link(); ?>
+			</li>
+			<li class="position-relative">
+				<?php
+				$instance = array(
+					'title' => '',
+				);
+
+				the_widget(
+					'WC_Widget_Cart',
+					$instance,
+					array(
+						'before_widget' => '<div class="widget woocommerce
+widget_shopping_cart card shadow-sm position-absolute end-0 mt-2 z-3"
+style="min-width: 18rem;"><div class="card-body">',
+						'after_widget'  => '</div></div>',
+					)
+				);
+				?>
+			</li>
+		</ul>
+		<?php
+	}
+}
+
+--- FILE: ./index.php ---
+<?php
+/**
+ * The main template file.
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+get_header(); ?>
+<div class="container py-5">
+	<div class="row gy-5">
+		<main id="primary" class="site-main site-content col-12 lg:col-8">
+			<div id="content">
+				<?php if ( is_home() && ! is_front_page() ) : ?>
+				<header class="page-header mb-4 pb-3 border-bottom">
+					<?php liminalstairs_content_nav( 'nav-above' ); ?>
+					<h1 class="page-title display-5 fw-bold"><?php single_post_title(); ?></h1>
+				</header>
+				<?php endif; ?>
+				
+				<div class="posts-stream d-flex flex-column gap-4">
+				<?php /* Start the Loop */ 
+				while ( have_posts() ) : 
+					the_post(); 
+/* Include the Post-Format-specific template for the content.
+* If you want to overload this in a child theme then include a file
+* called content-___.php (where ___ is the Post Format name) and that will be used instead. */
+					get_template_part( 'template-parts/content', get_post_type() );
+					endwhile;
+					?>
+				</div>
+
+			<?php 
+			else:
+				get_template_part( 'content', 'none' ); 
+			endif; 
+			?>
+		</div><!-- content -->
+	</main>
+	<?php get_sidebar(); ?>
+</div>
+<?php wp_posts_navigation(); ?>
+</div>
+
+
+<?php get_footer();
+
+--- FILE: ./package.json ---
+{
+	"name": "the_liminal_stairs",
+	"version": "1.0.0",
+	"description": "a writing portfolio",
+	"keywords": [],
+	"license": "ISC",
+	"author": "Carl Termini",
+	"main": "index.js",
+	"scripts": {
+ 	 	"dev": "wp-scripts start --webpack-src-dir=assets/js/src --config=./config/webpack.config.js",
+ 		"build": "wp-scripts build --webpack-src-dir=assets/js/src --config=./config/webpack.config.js",
+  	"format": "wp-scripts format",
+  	"lint:js": "wp-scripts lint-js",
+  	"lint:css": "wp-scripts lint-style"
+  },
+	"dependencies": {
+		"@floating-ui/dom": "^1.8.0",
+		"bootstrap-icons": "^1.13.2",
+		"node-gyp": "^13.1.0",
+		"rebuild": "^0.1.2",
+		"save": "^2.9.0",
+		"vanilla-calendar-pro": "^3.4.2"
+	},
+	"devDependencies": {
+		"autoprefixer": "^10.7.1",
+		"bootstrap": "^6.0.0-alpha.2",
+		"nodemon": "^3.1.14",
+		"npm-run-all": "^4.1.5",
+		"postcss": "^8.5.34",
+		"postcss-cli": "^12.0.0",
+		"postcss-prefix-custom-properties": "^0.1.0",
+		"sass": "^1.108.2",
+		"sirv-cli": "^3.0.1",
+		"stylelint": "^16.26.1",
+		"stylelint-config-twbs-bootstrap": "^16.1.0",
+		"@wordpress/scripts": "^30.15.0",
+		"browser-sync": "^3.0.4",
+		"conventional-changelog-cli": "^5.0.0",
+		"gulp": "^5.0.0",
+		"gulp-imagemin": "^9.1.0",
+		"gulp-zip": "^6.1.0",
+		"webpack": "^5.95.0",
+		"webpack-cli": "^5.1.4"
+	},
+	  "exports": {
+    ".": {
+      "types": "./js/dist/index.d.ts",
+      "default": "./js/dist/index.js"
+    },
+    "./js/src/*.js": "./js/dist/*.js",
+    "./js/src/*": "./js/src/*",
+    "./js/dist/*": "./js/dist/*",
+    "./dist/js/*": "./dist/js/*",
+    "./dist/css/*": "./dist/css/*",
+    "./scss/*": "./scss/*"
+  }
+}
+
+--- FILE: ./page.php ---
+<?php
+/**
+ * The template for displaying all pages.
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+get_header();
+?>
+
+	<div class="container py-5">
+		<div class="row gy-5">
+
+			<main id="primary" class="site-main site-content col-12 lg:col-8">
+				<div id="content">
+
+					<?php
+					while ( have_posts() ) :
+						the_post();
+
+						get_template_part( 'template-parts/content', 'page' );
+
+						// If comments are open or we have at least one comment, load up the comment template.
+						if ( comments_open() || get_comments_number() ) :
+							comments_template();
+						endif;
+
+					endwhile; // End of the loop.
+					?>
+
+				</div><!-- #content -->
+			</main><!-- #primary -->
+
+			<?php get_sidebar(); ?>
+
+		</div><!-- .row -->
+	</div><!-- .container -->
+
+<?php
+get_footer();
+
+--- FILE: ./postcss.config.js ---
+/* eslint-env node */
+const autoprefixer = require( 'autoprefixer' );
+const postcssPrefixCustomProperties = require( 'postcss-prefix-custom-properties' );
+
+module.exports = {
+	plugins: [
+		postcssPrefixCustomProperties( {
+			prefix: 'bs-',
+			ignore: [ /^--bs-/, /^--bd-/ ],
+		} ),
+		autoprefixer(),
+	],
+};
+
+--- FILE: ./scss/custom.scss ---
+// Custom.scss
+// Prologue: The Variables
+
+// Custom Theme Variables (Loaded before Bootstrap defaults)
+$enable-negative-margins: true;
+
+// Example custom palette overrides:
+// $primary: #0fff6f;
+// $secondary: #6c757d;
+--- FILE: ./scss/layout/content-sidebar.scss ---
+/*
+* Theme Name: The_Liminal_Stairs
+* Layout: Content-Sidebar
+*/
+
+.site-content {
+	float: left;
+	margin: 0 -25% 0 0;
+	width: 100%;
+}
+
+#content {
+	margin: 0 25% 0 0;
+}
+
+#secondary { /* Sidebar 1 */
+	float: right;
+	overflow: hidden;
+	width: 25%;
+}
+
+#tertiary { /* Sidebar 2 */
+	clear: right;
+}
+
+.site-footer {
+	clear: both;
+	width: 100%;
+}
+--- FILE: ./scss/layout/content-sidebar-sidebar.scss ---
+/*
+* Theme Name: The_Liminal_Stairs
+* Layout: Content-Sidebar-Sidebar
+*/
+
+.site-content {
+	float: left;
+	width: 100%;
+}
+
+#content {
+	margin: 0 40% 0 0;
+}
+
+#main .widget-area {
+	float: left;
+	overflow: hidden;
+	width: 20%;
+}
+
+#secondary { /* Sidebar 1 */
+	margin: 0 0 0 -40%;
+}
+
+#tertiary { /* Sidebar 2 */
+	margin: 0 0 0 -20%;
+}
+
+.site-footer {
+	clear: both;
+	width: 100%;
+}
+
+--- FILE: ./scss/layout/index.scss ---
+@use "content-sidebar-sidebar";
+@use "content-sidebar";
+@use "sidebar-content-sidebar";
+@use "sidebar-content";
+@use "sidebar-sidebar-content";
+--- FILE: ./scss/layout/sidebar-content.scss ---
+/*
+* Theme Name: The_Liminal_Stairs
+* Layout: Sidebar-Content
+*/
+
+.site-content {
+	float: right;
+	margin: 0 0 0 -25%;
+	width: 100%;
+}
+
+#content {
+	margin: 0 0 0 25%;
+}
+
+#secondary { /* Sidebar 1 */
+	float: left;
+	overflow: hidden;
+	width: 25%;
+}
+
+#tertiary { /* Sidebar 2 */
+	clear: left;
+}
+
+.site-footer {
+	clear: both;
+	width: 100%;
+}
+--- FILE: ./scss/layout/sidebar-content-sidebar.scss ---
+/*
+* Theme Name: The_Liminal_Stairs
+* Layout: Sidebar-Content-Sidebar
+*/
+
+.site-content {
+	float: left;
+	width: 100%;
+}
+
+#content {
+	margin: 0 20%;
+}
+
+#main .widget-area {
+	float: left;
+	overflow: hidden;
+	width: 20%;
+}
+
+#secondary { /* Sidebar 1 */
+	margin: 0 0 0 -100%;
+}
+
+#tertiary { /* Sidebar 2 */
+	margin: 0 0 0 -20%;
+}
+
+.site-footer {
+	clear: both;
+	width: 100%;
+}
+
+--- FILE: ./scss/layout/sidebar-sidebar-content.scss ---
+/*
+* Theme Name: The_Liminal_Stairs
+* Layout: Sidebar-Sidebar-Content
+*/
+
+.site-content {
+	float: right;
+	margin: 0 0 0 -40%;
+	width: 100%;
+}
+
+#content {
+	margin: 0 0 0 40%;
+}
+
+#main .widget-area {
+	float: left;
+	overflow: hidden;
+	width: 20%;
+}
+
+.site-footer {
+	clear: both;
+	width: 100%;
+}
+--- FILE: ./scss/main.scss ---
+// 1. Import Bootstrap 6 from node_modules
+@use "../node_modules/bootstrap/scss/bootstrap";
+
+// 2. Load your custom variable overrides first
+@use "variables";
+@forward "layout";
+
+.screen-reader-text {
+
+  @extend .visually-hidden;
+}
+
+// 3. WordPress Core Alignment & Accessibility Helpers
+.alignwide {
+  max-width: 100%;
+}
+
+.alignfull {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.wp-caption {
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.wp-caption-text {
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  margin-top: 0.5rem;
+}
+--- FILE: ./scss/styles.scss ---
+@forward "../node_modules/bootstrap/scss/config";
+
+// @forward "custom";
+
+@forward "../node_modules/bootstrap/scss/colors";
+
+// Theme color maps ($theme-colors, $theme-bgs, etc.). Forwarding makes them
+// configurable from this entrypoint with `@forward... with (...)`. Emits no CSS.
+@forward "../node_modules/bootstrap/scss/theme";
+
+// 1. The Foundational Roots
+// Include root first (configuration, colors, tokens, and CSS layers)
+@forward "../node_modules/bootstrap/scss/root";
+@forward "../node_modules/bootstrap/scss/functions";
+@forward "../node_modules/bootstrap/scss/content";
+@forward "../node_modules/bootstrap/scss/layout";
+@forward "../node_modules/bootstrap/scss/forms";
+@forward "../node_modules/bootstrap/scss/buttons";
+
+// 2. Subdir imports Include any other partials as needed;
+@forward "../node_modules/bootstrap/scss/content";
+@forward "../node_modules/bootstrap/scss/layout";
+@forward "../node_modules/bootstrap/scss/forms";
+@forward "../node_modules/bootstrap/scss/buttons";
+@forward "../node_modules/bootstrap/scss/card";
+
+// 3. Components 
+@forward "../node_modules/bootstrap/scss/avatar";
+@forward "../node_modules/bootstrap/scss/alert";
+@forward "../node_modules/bootstrap/scss/badge";
+@forward "../node_modules/bootstrap/scss/card";
+@forward "../node_modules/bootstrap/scss/accordion";
+@forward "../node_modules/bootstrap/scss/chip";
+@forward "../node_modules/bootstrap/scss/carousel";
+@forward "../node_modules/bootstrap/scss/dialog";
+@forward "../node_modules/bootstrap/scss/breadcrumb";
+@forward "../node_modules/bootstrap/scss/menu";
+@forward "../node_modules/bootstrap/scss/drawer";
+@forward "../node_modules/bootstrap/scss/nav";
+@forward "../node_modules/bootstrap/scss/nav-overflow";
+@forward "../node_modules/bootstrap/scss/navbar";
+@forward "../node_modules/bootstrap/scss/list-group";
+@forward "../node_modules/bootstrap/scss/pagination";
+@forward "../node_modules/bootstrap/scss/placeholder";
+@forward "../node_modules/bootstrap/scss/popover";
+@forward "../node_modules/bootstrap/scss/progress";
+@forward "../node_modules/bootstrap/scss/spinner";
+@forward "../node_modules/bootstrap/scss/stepper";
+@forward "../node_modules/bootstrap/scss/toasts";
+@forward "../node_modules/bootstrap/scss/tooltip";
+@forward "../node_modules/bootstrap/scss/transitions";
+
+// 5. Helpers & Utilities utilities 
+@forward "../node_modules/bootstrap/scss/helpers";
+@forward "../node_modules/bootstrap/scss/utilities/api";
+
+// 6. Epilogue: Add additional custom code here
+$bootstrap-icons-font-dir: "../node_modules/bootstrap-icons/font/fonts";
+
+@forward "../node_modules/bootstrap-icons/font/bootstrap-icons";
+
+
+// Outlines all layout and content containers without shifting layout
+.container, .container-fluid, .row, [class*="col-"], section, div {
+  outline: 1px dashed rgba(220, 53, 69, 0.5); // Uses Bootstrap's $danger red
+  min-height: 2rem; // Ensures empty containers remain visible
+}
+
+--- FILE: ./scss/_variables.scss ---
+
+--- FILE: ./searchform.php ---
+<?php
+/**
+ * The template for displaying search forms in The Liminal Stairs
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+$theliminalstairs_unique_id = wp_unique_id( 'search-form-' );
+?>
+<form method="get" class="search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>" role="search">
+	<label for="<?php echo esc_attr( $theliminalstairs_unique_id ); ?>" class="visually-hidden">
+		<?php esc_html_e( 'Search for:', 'theliminalstairs' ); ?>
+	</label>
+	<div class="input-group">
+		<input
+			type="search"
+			class="search-field form-control"
+			name="s"
+			id="<?php echo esc_attr( $theliminalstairs_unique_id ); ?>"
+			value="<?php echo get_search_query(); ?>"
+			placeholder="<?php esc_attr_e( 'Search &hellip;', 'theliminalstairs' ); ?>"
+		>
+		<button type="submit" class="search-submit btn btn-primary">
+			<?php esc_html_e( 'Search', 'theliminalstairs' ); ?>
+		</button>
+	</div>
+</form>
+
+--- FILE: ./search.php ---
+<?php
+/**
+ * The template for displaying Search Results pages.
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+get_header();
+?>
+
+	<div class="container py-5">
+		<div class="row gy-5">
+
+			<main id="primary" class="site-main site-content col-12 lg:col-8">
+				<div id="content">
+
+					<?php if ( have_posts() ) : ?>
+
+						<header class="page-header mb-4 pb-3 border-bottom">
+							<h1 class="page-title display-5 fw-bold">
+								<?php
+								/* translators: %s: search query. */
+								printf(
+									esc_html__( 'Search Results for: %s', 'theliminalstairs' ),
+									'<span class="text-body-secondary">' . get_search_query() . '</span>'
+								);
+								?>
+							</h1>
+						</header><!-- .page-header -->
+
+						<div class="mb-4">
+							<?php the_posts_navigation(); ?>
+						</div>
+
+						<div class="search-results-stream d-flex flex-column gap-4">
+							<?php
+							/* Start the Loop */
+							while ( have_posts() ) :
+								the_post();
+
+								get_template_part( 'template-parts/content' );
+							endwhile;
+							?>
+						</div><!-- .search-results-stream -->
+						<div class="mt-5 pt-3 border-top">
+							<?php the_posts_navigation(); ?>
+						</div>
+						<?php
+					else :
+						get_template_part( 'template-parts/content', 'none' );
+					endif;
+					?>
+				</div><!-- #content -->
+			</main><!-- #primary -->
+			<?php get_sidebar(); ?>
+		</div><!-- .row -->
+	</div><!-- .container -->
+
+<?php
+get_footer();
+
+--- FILE: ./sidebar.php ---
+<?php
+/**
+ * The Sidebar containing the main widget areas.
+ *
+ * @link https://wordpress.org
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+?>
+
+<aside id="secondary" class="widget-area col-12 lg:col-4" role="complementary">
+	<div class="d-flex flex-column gap-4">
+		<?php do_action( 'before_sidebar' ); ?>
+		<?php if ( ! dynamic_sidebar( 'sidebar-1' ) ) : ?>
+
+			<section id="search" class="widget widget_search card">
+				<div class="card-body">
+					<?php get_search_form(); ?>
+				</div>
+			</section>
+
+			<section id="archives" class="widget widget_archive card">
+				<div class="card-body">
+					<h2 class="widget-title h5 card-title mb-3"><?php esc_html_e( 'Archives', 'theliminalstairs' ); ?></h2>
+					<ul class="list-unstyled mb-0">
+						<?php wp_get_archives( array( 'type' => 'monthly' ) ); ?>
+					</ul>
+				</div>
+			</section>
+
+			<section id="meta" class="widget widget_meta card">
+				<div class="card-body">
+					<h2 class="widget-title h5 card-title mb-3"><?php esc_html_e( 'Meta', 'theliminalstairs' ); ?></h2>
+					<ul class="list-unstyled mb-0">
+						<?php wp_register(); ?>
+						<li><?php wp_loginout(); ?></li>
+						<?php wp_meta(); ?>
+					</ul>
+				</div>
+			</section>
+
+		<?php endif; // end sidebar widget area. ?>
+	</div>
+</aside><!-- #secondary .widget-area -->
+
+--- FILE: ./single.php ---
+<?php
+/**
+ * The Template for displaying all single posts.
+ *
+ * @link https://wordpress.org
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+get_header();
+?>
+
+	<div class="container py-5">
+		<div class="row gy-5">
+
+			<main id="primary" class="site-main site-content col-12 lg:col-8">
+				<div id="content">
+
+					<?php
+					while ( have_posts() ) :
+						the_post();
+						?>
+
+						<div class="mb-4">
+							<?php
+							the_post_navigation(
+								array(
+									'prev_text' => '<span class="nav-subtitle d-block small text-body-secondary">' . esc_html__( 'Previous:', 'theliminalstairs' ) . '</span> <span class="nav-title fw-semibold">%title</span>',
+									'next_text' => '<span class="nav-subtitle d-block small text-body-secondary">' . esc_html__( 'Next:', 'theliminalstairs' ) . '</span> <span class="nav-title fw-semibold">%title</span>',
+								)
+							);
+							?>
+						</div>
+
+						<?php get_template_part( 'template-parts/content', 'single' ); ?>
+
+						<div class="my-5 pt-4 border-top">
+							<?php
+							the_post_navigation(
+								array(
+									'prev_text' => '<span class="nav-subtitle d-block small text-body-secondary">' . esc_html__( 'Previous:', 'theliminalstairs' ) . '</span> <span class="nav-title fw-semibold">%title</span>',
+									'next_text' => '<span class="nav-subtitle d-block small text-body-secondary">' . esc_html__( 'Next:', 'theliminalstairs' ) . '</span> <span class="nav-title fw-semibold">%title</span>',
+								)
+							);
+							?>
+						</div>
+
+						<?php
+						// If comments are open or we have at least one comment, load up the comment template.
+						if ( comments_open() || get_comments_number() ) :
+							comments_template();
+						endif;
+
+					endwhile; // end of the loop.
+					?>
+
+				</div><!-- #content -->
+			</main><!-- #primary -->
+
+			<?php get_sidebar(); ?>
+
+		</div><!-- .row -->
+	</div><!-- .container -->
+
+<?php
+get_footer();
+
+--- FILE: ./style.css ---
+/*
+Theme Name:   The Liminal Stairs
+Theme URI:    https://your-website.com
+Author:       Your Name
+Author URI:   https://your-website.com
+Version:      1.0.0
+Text Domain:  wptsp
+*/
+--- FILE: ./tag.php ---
+<?php
+/**
+ * The Template used to display Tag Archive pages.
+ * 
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+get_header(); ?>
+
+<? if ( have_posts() ) :?>
+	<header class="page-header">
+		<h1 class="page-title"><?php printf( esc_html__( 'Tag: %s', 'theliminalstairs' ), single_tag_title( '', false ) ); ?></h1>
+		<?php
+			$tag_description = tag_description();
+			if ( ! empty( $tag_description ) ) :
+				echo apply_filters( 'tag_archive_meta', '<div class="tag-archive-meta">' . $tag_description . '</div>' );
+			endif; ?>
+	</header>
+	<?php get_template_part( 'archive', 'loop' ); else : // 404.
+		get_template_part( 'content', 'none' ); 
+	endif; 
+	wp_reset_postdata(); // End of the loop.?>
+<? get_footer(); ?>
+--- FILE: ./template-parts/archive-loop.php ---
+<?php
+/**
+ * The template for displaying the archive loop.
+ */
+
+theliminalstairs_content_nav( 'nav-above' );
+
+if ( have_posts() ) :
+?>
+	<div class="row">
+	<?php
+		while ( have_posts() ) :
+			the_post();
+
+			/**
+			 * Include the Post-Format-specific template for the content.
+			 * If you want to overload this in a child theme then include a file
+			 * called content-___.php (where ___ is the Post Format name) and that will be used instead.
+			 */
+			get_template_part( 'content', 'index' ); // Post format: content-index.php
+		endwhile;
+	?>
+	</div>
+<?php
+endif;
+
+wp_reset_postdata();
+
+theliminalstairs_content_nav( 'nav-below' );
+
+--- FILE: ./template-parts/author-bio.php ---
+<?php
+/**
+ * Author bio box displayed on author archives and single posts.
+ *
+ * @package The_Liminal_Stairs
+ */
+
+if ( ! get_the_author_meta( 'description' ) ) {
+	return;
+}
+?>
+
+<div class="author-info card bg-body-tertiary border-0 mb-4">
+	<div class="card-body d-flex flex-column sm:flex-row align-items-start gap-3">
+		<div class="flex-shrink-0">
+			<?php echo get_avatar( get_the_author_meta( 'user_email' ), apply_filters( 'theliminalstairs_author_bio_avatar_size', 64 ), '', '', array( 'class' => 'rounded-circle' ) ); ?>
+		</div>
+
+		<div class="flex-grow-1">
+			<h2 class="h5 card-title fw-bold mb-2">
+				<?php
+				/* translators: %s: author display name. */
+				printf( esc_html__( 'About %s', 'theliminalstairs' ), esc_html( get_the_author() ) );
+				?>
+			</h2>
+
+			<p class="author-description card-text text-body-secondary mb-3">
+				<?php echo wp_kses_post( get_the_author_meta( 'description' ) ); ?>
+			</p>
+
+			<div class="author-links d-flex flex-wrap gap-2">
+				<?php
+				$theliminalstairs_author_url = get_the_author_meta( 'user_url' );
+				if ( ! empty( $theliminalstairs_author_url ) ) {
+					printf(
+						'<a href="%s" class="btn btn-outline-secondary btn-sm" rel="noopener noreferrer">%s</a>',
+						esc_url( $theliminalstairs_author_url ),
+						esc_html__( 'Website', 'theliminalstairs' )
+					);
+				}
+
+				$theliminalstairs_social_fields = array(
+					'facebook_profile' => 'Facebook',
+					'twitter_profile'  => 'Twitter',
+					'linkedin_profile' => 'LinkedIn',
+					'github_profile'   => 'GitHub',
+				);
+
+				foreach ( $theliminalstairs_social_fields as $meta_key => $label ) {
+					$profile_url = get_the_author_meta( $meta_key );
+					if ( ! empty( $profile_url ) ) {
+						printf(
+							'<a href="%s" class="btn btn-outline-secondary btn-sm" rel="noopener noreferrer">%s</a>',
+							esc_url( $profile_url ),
+							esc_html( $label )
+						);
+					}
+				}
+				?>
+			</div>
+		</div>
+	</div>
+</div><!-- .author-info -->
+
+--- FILE: ./template-parts/content-index.php ---
+<?php
+/**
+ * Template part for displaying single posts
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+?>
+
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+    <header class="entry-header mb-4 pb-3 border-bottom">
+        <?php the_title( '<h1 class="entry-title display-5 fw-bold">', '</h1>' ); ?>
+        <div class="entry-meta d-flex flex-wrap align-items-center gap-2 mt-2">
+            <?php
+            theliminalstairs_posted_on();
+            theliminalstairs_posted_by(); 
+            ?>
+        </div><!-- .entry-meta -->
+    </header><!-- .entry-header -->
+    <?php theliminalstairs_post_thumbnail(); ?>
+    <div id="<?php the_ID(); ?>" class="entry-content">
+        <?php the_content();
+        wp_link_pages( 
+            array(
+                'before' => '<div class="page-links mt-4 pt-3 border-top">' . esc_html__( 'Pages:', 'theliminalstairs' ),
+                'after'  => '</div>', ) 
+        ); ?>
+    </div><!-- .entry-content -->
+    <footer class="entry-footer entry-meta mt-4 pt-3 border-top">
+        <?php theliminalstairs_entry_footer(); ?>
+    </footer><!-- .entry-footer -->
+</article><!-- #post -->
+
+
+--- FILE: ./template-parts/content-none.php ---
+<?php
+/**
+ * Template part for displaying a message that posts cannot be found
+ *
+ * @package The_Liminal_Stairs
+ */
+
+?>
+
+<section class="no-results not-found">
+<header class="page-header mb-4 pb-3 border-bottom">
+<h1 class="page-title display-5 fw-bold"><?php esc_html_e( 'Nothing
+Found', 'theliminalstairs' ); ?></h1>
+</header><!-- .page-header -->
+
+<div class="page-content">
+<?php
+if ( is_home() && current_user_can( 'publish_posts' ) ) :
+
+	printf(
+		'<div class="alert alert-info" role="alert">' . wp_kses(
+			/* translators: 1: link to WP admin new post page. */
+			__( 'Ready to publish your first post? <a class="alert-link"
+			href="%1$s">Get started here</a>.', 'theliminalstairs' ),
+			array(
+				'a' => array(
+					'href'  => array(),
+							 'class' => array(),
+				),
+			)
+		) . '</div>',
+		esc_url( admin_url( 'post-new.php' ) )
+	);
+
+	elseif ( is_search() ) :
+		?>
+
+		<p class="lead mb-4"><?php esc_html_e( 'Sorry, but nothing matched
+		your search terms. Please try again with some different keywords.',
+		'theliminalstairs' ); ?></p>
+		<?php
+		get_search_form();
+
+	else :
+		?>
+
+		<p class="lead mb-4"><?php esc_html_e( 'It seems we can&rsquo;t find
+		what you&rsquo;re looking for. Perhaps searching can help.',
+		'theliminalstairs' ); ?></p>
+		<?php
+		get_search_form();
+
+		endif;
+		?>
+	</div><!-- .page-content -->
+</section><!-- .no-results -->
+
+--- FILE: ./template-parts/content-page.php ---
+<?php
+/**
+ * Default post content template
+ */
+?>
+
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+    <header class="entry-header">
+        <?php
+        the_title('<h1 class="entry-title">', '</h1>');
+
+        if ('post' === get_post_type()) :
+            ?>
+            <div class="entry-meta">
+                <?php
+                theliminalstairs_posted_on();
+                theliminalstairs_posted_by();
+                ?>
+            </div>
+        <?php endif; ?>
+    </header>
+
+    <?php theliminalstairs_post_thumbnail(); ?>
+
+    <div class="entry-content">
+        <?php
+        /* translators: %s: Post title */
+        printf( esc_html__( 'Continue reading<span class="screen-reader-text"> "%s"</span>', 'theme-textdomain' ), get_the_title() );
+
+        wp_link_pages(
+            array(
+                'before' => '<div class="page-links">' . esc_html__('Pages:', 'theliminalstairs'),
+                'after'  => '</div>',
+            )
+        );
+        ?>
+    </div>
+
+    <footer class="entry-footer">
+        <?php theliminalstairs_entry_footer(); ?>
+    </footer>
+</article>
+
+--- FILE: ./template-parts/content.php ---
+<?php
+/**
+ * Template part for displaying posts
+ *
+ * @link https://wordpress.org
+ *
+ * @package The_Liminal_Stairs
+ * @since THELIMINALSTAIRS 1.0
+ */
+
+?>
+
+<article id="post-<?php the_ID(); ?>" <?php post_class( 'card' ); ?>>
+    <div class="card-body">
+        <?php theliminalstairs_post_thumbnail(); ?>
+        <header class="entry-header mb-3">
+            <?php the_title('<h2 class="entry-title h4 card-title"><a class="text-decoration-none text-reset" href="' . esc_url( get_permalink() )'" rel="bookmark">','</a></h2>'); ?>
+            <?php if ( 'post' === get_post_type() ) : ?> 
+                <div class="entry-meta d-flex flex-wrap align-items-center gap-2 mt-2"> 
+                    <?php
+                    theliminalstairs_posted_on();
+                    theliminalstairs_posted_by(); ?>
+                </div><!-- .entry-meta -->
+            <?php endif; ?>
+            </header><!-- .entry-header -->
+            <?php if ( is_search() ) : // Only display Excerpts for Search. ?>
+                <div class="entry-summary card-text text-body-secondary">
+                    <?php the_excerpt(); ?>
+                </div><!-- .entry-summary -->
+            <?php else : ?>
+                <div class="entry-content card-text">
+                    <?php the_content( 
+                        sprintf( wp_kses(
+                        __( 'Continue reading<span class="visually-hidden"> "%s"</span>', 'theliminalstairs' ), array( 
+                            'span' => array( 
+                                'class' => array(),),
+                        ) ), wp_kses_post( get_the_title() )
+                        ) ); wp_link_pages( array( 'before' => '<div class="page-links mt-3 pt-3 border-top">' . esc_html__( 'Pages:', 'theliminalstairs' ), after'  => '</div>', )' );  ?>
+                </div><!-- .entry-content -->
+            <?php endif; ?>
+            <?php if ( 'post' === get_post_type() || get_edit_post_link() ) : ?>
+            <footer class="entry-footer entry-meta mt-4 pt-3 border-top">
+                <?php theliminalstairs_entry_footer(); ?>
+            </footer><!-- .entry-footer -->
+        <?php endif; ?>
+    </div><!-- .card-body -->
+</article><!-- #post-<?php the_ID(); ?> -->
+
+--- FILE: ./template-parts/content-single.php ---
+<?php
+/**
+ * Default post content template
+ */
+?>
+
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+    <header class="entry-header">
+        <?php
+        the_title('<h1 class="entry-title">', '</h1>');
+
+        if ('post' === get_post_type()) :
+            ?>
+            <div class="entry-meta">
+                <?php
+                liminal_posted_on();
+                liminal_posted_by();
+                ?>
+            </div>
+        <?php endif; ?>
+    </header>
+
+    <?php liminal_post_thumbnail(); ?>
+
+    <div class="entry-content">
+        <?php
+        /* translators: %s: Post title */
+        printf( esc_html__( 'Continue reading<span class="screen-reader-text"> "%s"</span>', 'theme-textdomain' ), get_the_title() );
+
+        wp_link_pages(
+            array(
+                'before' => '<div class="page-links">' . esc_html__('Pages:', 'liminal'),
+                'after'  => '</div>',
+            )
+        );
+        ?>
+    </div>
+
+    <footer class="entry-footer">
+        <?php liminal_entry_footer(); ?>
+    </footer>
+</article>
+
+--- FILE: ./template-parts/flexible/cards-grid.php ---
+<?php
+/**
+ * Cards Grid Block Template
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+// Get block data
+$title = get_field('title');
+$cards = get_field('cards');
+$columns = get_field('columns') ?: 3;
+?>
+
+<section class="wptsp-cards-grid">
+    <div class="container">
+        <?php if ($title) : ?>
+            <h2 class="wptsp-cards-grid__title"><?php echo esc_html($title); ?></h2>
+        <?php endif; ?>
+
+        <?php if ($cards) : ?>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-<?php echo esc_attr($columns); ?> g-4">
+                <?php foreach ($cards as $card) : ?>
+                    <div class="col">
+                        <div class="wptsp-cards-grid__card">
+                            <?php if ($card['image']) : ?>
+                                <img src="<?php echo esc_url($card['image']['url']); ?>" 
+                                     class="wptsp-cards-grid__image" 
+                                     alt="<?php echo esc_attr($card['image']['alt']); ?>">
+                            <?php endif; ?>
+                            
+                            <div class="wptsp-cards-grid__body">
+                                <?php if ($card['title']) : ?>
+                                    <h3 class="wptsp-cards-grid__card-title"><?php echo esc_html($card['title']); ?></h3>
+                                <?php endif; ?>
+                                
+                                <?php if ($card['description']) : ?>
+                                    <p class="wptsp-cards-grid__card-text"><?php echo esc_html($card['description']); ?></p>
+                                <?php endif; ?>
+                                
+                                <?php if ($card['button']) : ?>
+                                    <a href="<?php echo esc_url($card['button']['url']); ?>" 
+                                       class="wptsp-cards-grid__button btn btn-primary" 
+                                       target="<?php echo esc_attr($card['button']['target']); ?>">
+                                        <?php echo esc_html($card['button']['title']); ?>
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+    </div>
+</section> 
+--- FILE: ./template-parts/flexible/cards.php ---
+<?php
+/**
+ * Cards Block - Flexible Content Component
+ *
+ * @package The_Liminal_Stairs
+ */
+
+$block_options = get_sub_field('options');
+$cards = get_sub_field('cards');
+$columns = get_sub_field('columns') ?: 3;
+$style = get_sub_field('style');
+
+// Build classes array
+$classes = ['liminal-cards'];
+if (!empty($block_options['classes'])) {
+    $classes[] = $block_options['classes'];
+}
+if (!empty($block_options['align'])) {
+    $classes[] = 'align-' . $block_options['align'];
+}
+if (!empty($block_options['has_animation'])) {
+    $classes[] = 'has-animation';
+}
+if (!empty($style)) {
+    $classes[] = 'liminal-cards--' . $style;
+}
+
+// Build styles array
+$styles = [];
+if (!empty($block_options['bg']['color'])) {
+    $styles[] = 'background-color: var(--color-' . $block_options['bg']['color'] . ')';
+}
+$styles[] = '--card-columns: ' . esc_attr($columns);
+?>
+
+<section
+    <?php if (!empty($block_options['id'])) : ?>id="<?php echo esc_attr($block_options['id']); ?>"<?php endif; ?>
+    class="<?php echo esc_attr(implode(' ', $classes)); ?>"
+    <?php if (!empty($styles)) : ?>style="<?php echo esc_attr(implode('; ', $styles)); ?>"<?php endif; ?>>
+    <div class="liminal-cards__grid">
+        <?php if ($cards) : foreach ($cards as $card) : ?>
+            <div class="liminal-cards__item">
+                <?php if (!empty($card['image'])) : ?>
+                    <div class="liminal-cards__image">
+                        <img src="<?php echo esc_url($card['image']['url']); ?>"
+                             alt="<?php echo esc_attr($card['image']['alt']); ?>">
+                    </div>
+                <?php endif; ?>
+
+                <div class="liminal-cards__content">
+                    <?php if (!empty($card['title'])) : ?>
+                        <h3 class="liminal-cards__title"><?php echo esc_html($card['title']); ?></h3>
+                    <?php endif; ?>
+
+                    <?php if (!empty($card['text'])) : ?>
+                        <div class="liminal-cards__text"><?php echo wp_kses_post($card['text']); ?></div>
+                    <?php endif; ?>
+
+                    <?php if (!empty($card['button'])) :
+                        $button = $card['button'];
+                        $button_target = $button['target'] ?? '_self';
+                    ?>
+                        <a href="<?php echo esc_url($button['url']); ?>"
+                           class="liminal-cards__button"
+                           target="<?php echo esc_attr($button_target); ?>">
+                            <?php echo esc_html($button['title']); ?>
+                        </a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endforeach; endif; ?>
+    </div>
+</section>
+
+--- FILE: ./template-parts/flexible/cta.php ---
+<?php
+/**
+ * CTA Block Template
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+// Get block data
+$title = get_field('title');
+$description = get_field('description');
+$button = get_field('button');
+$background_color = get_field('background_color') ?: 'primary';
+?>
+
+<section class="liminal-cta liminal-cta--<?php echo esc_attr($background_color); ?>">
+    <div class="container">
+        <div class="liminal-cta__content text-center">
+            <?php if ($title) : ?>
+                <h2 class="liminal-cta__title"><?php echo esc_html($title); ?></h2>
+            <?php endif; ?>
+            
+            <?php if ($description) : ?>
+                <p class="liminal-cta__description"><?php echo esc_html($description); ?></p>
+            <?php endif; ?>
+            
+            <?php if ($button) : ?>
+                <a href="<?php echo esc_url($button['url']); ?>" 
+                   class="liminal-cta__button btn btn-light" 
+                   target="<?php echo esc_attr($button['target']); ?>">
+                    <?php echo esc_html($button['title']); ?>
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>
+
+--- FILE: ./template-parts/flexible/hero.php ---
+<?php
+/**
+ * Hero Block Template
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+// Get block data
+$title = get_field('title');
+$subtitle = get_field('subtitle');
+$background_image = get_field('background_image');
+$cta_button = get_field('cta_button');
+?>
+
+<section class="liminal-hero" style="background-image: url('<?php echo esc_url($background_image['url']); ?>');">
+    <div class="container">
+        <div class="liminal-hero__content">
+            <?php if ($title) : ?>
+                <h1 class="liminal-hero__title"><?php echo esc_html($title); ?></h1>
+            <?php endif; ?>
+            
+            <?php if ($subtitle) : ?>
+                <p class="liminal-hero__subtitle"><?php echo esc_html($subtitle); ?></p>
+            <?php endif; ?>
+            
+            <?php if ($cta_button) : ?>
+                <a href="<?php echo esc_url($cta_button['url']); ?>" 
+                   class="liminal-hero__button btn btn-primary" 
+                   target="<?php echo esc_attr($cta_button['target']); ?>">
+                    <?php echo esc_html($cta_button['title']); ?>
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>
+
+--- FILE: ./template-parts/flexible/text-block.php ---
+<?php
+/**
+ * Text Block - Flexible Content Component
+ *
+ * @package The_Liminal_Stairs
+ */
+
+$block_options = get_sub_field('options');
+$text = get_sub_field('text');
+$width = get_sub_field('width');
+
+// Build classes array
+$classes = ['text-block-section'];
+if (!empty($block_options['classes'])) {
+    $classes[] = $block_options['classes'];
+}
+if (!empty($block_options['align'])) {
+    $classes[] = 'align-' . $block_options['align'];
+}
+if (!empty($block_options['has_animation'])) {
+    $classes[] = 'has-animation';
+}
+
+// Build styles array
+$styles = [];
+if (!empty($block_options['bg']['color'])) {
+    $styles[] = 'background-color: var(--color-' . $block_options['bg']['color'] . ')';
+}
+if (!empty($width)) {
+    $styles[] = '--text-width: ' . $width;
+}
+if (!empty($block_options['align'])) {
+    $styles[] = 'text-align: ' . $block_options['align'];
+}
+?>
+
+<section
+    <?php if (!empty($block_options['id'])) : ?>id="<?php echo esc_attr($block_options['id']); ?>"<?php endif; ?>
+    class="<?php echo esc_attr(implode(' ', $classes)); ?>"
+    <?php if (!empty($styles)) : ?>style="<?php echo esc_attr(implode('; ', $styles)); ?>"<?php endif; ?>>
+    <div class="container">
+        <div class="text-block-content">
+            <?php echo wp_kses_post($text); ?>
+        </div>
+    </div>
+</section>
+
+--- FILE: ./template-parts/flexible/video.php ---
+<?php
+/**
+ * Video Block - Flexible Content Component
+ *
+ * @package The_Liminal_Stairs
+ */
+
+$block_options = get_sub_field('options');
+$video = get_sub_field('video');
+$poster = get_sub_field('poster_image');
+$caption = get_sub_field('caption');
+
+// Build classes array
+$classes = ['video-section'];
+if (!empty($block_options['classes'])) {
+    $classes[] = $block_options['classes'];
+}
+if (!empty($block_options['align'])) {
+    $classes[] = 'align-' . $block_options['align'];
+}
+if (!empty($block_options['has_animation'])) {
+    $classes[] = 'has-animation';
+}
+
+// Build styles array
+$styles = [];
+if (!empty($block_options['bg']['color'])) {
+    $styles[] = 'background-color: var(--color-' . $block_options['bg']['color'] . ')';
+}
+?>
+
+<section
+    <?php if (!empty($block_options['id'])) : ?>id="<?php echo esc_attr($block_options['id']); ?>"<?php endif; ?>
+    class="<?php echo esc_attr(implode(' ', $classes)); ?>"
+    <?php if (!empty($styles)) : ?>style="<?php echo esc_attr(implode('; ', $styles)); ?>"<?php endif; ?>>
+    <div class="container">
+        <div class="video-wrapper">
+            <video controls <?php echo ($poster) ? 'poster="' . esc_url($poster['url']) . '"' : ''; ?>>
+                <source src="<?php echo esc_url($video['url']); ?>" type="<?php echo esc_attr($video['mime_type']); ?>">
+                Your browser does not support the video tag.
+            </video>
+
+            <?php if ($caption) : ?>
+                <div class="video-caption">
+                    <?php echo wp_kses_post($caption); ?>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>
+
+--- FILE: ./theme.json ---
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": "1.0.0",
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "1200px",
+      "wideSize": "1400px"
+    },
+    "color": {
+      "palette": [
+        {
+          "name": "Primary",
+          "slug": "primary",
+          "color": "#0073aa"
+        },
+        {
+          "name": "Secondary",
+          "slug": "secondary",
+          "color": "#2271b1"
+        },
+        {
+          "name": "Dark",
+          "slug": "dark",
+          "color": "#1d2327"
+        },
+        {
+          "name": "Light",
+          "slug": "light",
+          "color": "#f0f0f1"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "name": "System Sans",
+          "slug": "system-sans",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif"
+        },
+        {
+          "name": "System Serif",
+          "slug": "system-serif",
+          "fontFamily": "'Iowan Old Style', 'Apple Garamond', Baskerville, 'Times New Roman', 'Droid Serif', Times, 'Source Serif Pro', serif"
+        }
+      ]
+    }
+  }
+}
+--- FILE: ./wp-env.json ---
+{
+	"core": "WordPress/WordPress#trunk",
+	"plugins": [
+		"https://downloads.wordpress.org/plugin/advanced-custom-fields.zip"
+	],
+	"themes": [ "." ],
+	"port": 10000,
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": true,
+		"SCRIPT_DEBUG": true,
+		"WP_ENVIRONMENT_TYPE": "development"
+	}
+}

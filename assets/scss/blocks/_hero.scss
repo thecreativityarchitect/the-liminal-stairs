@@ -1,0 +1,23 @@
+@use "bootstrap/scss/bootstrap" as *;
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.hero {
+  position: relative;
+  padding: $section-spacing 0;
+  background-color: $light;
+
+  &__content {
+    @include media-breakpoint-up(md) {
+      max-width: 60%;
+    }
+  }
+
+  &__title {
+    margin-bottom: $spacer * 2;
+  }
+
+  &__description {
+    margin-bottom: $spacer * 1.5;
+  }
+}
